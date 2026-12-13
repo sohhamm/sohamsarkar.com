@@ -45,6 +45,22 @@
           </p>
         </div>
       </address>
+
+      <a
+        href="https://badgerdr.com/sohamsarkar.com"
+        target="_blank"
+        rel="noopener"
+        class="badgerdr-badge"
+      >
+        <img
+          src="https://badgerdr.com/badge/sohamsarkar.com.svg?theme=dark"
+          alt="sohamsarkar.com domain authority on BadgerDR"
+          width="200"
+          height="40"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
     </section>
 
     <section class="footer-right" aria-labelledby="social-heading">
@@ -339,6 +355,31 @@
     margin: 0;
   }
 
+  /* BadgerDR live authority badge */
+  .badgerdr-badge {
+    display: inline-block;
+    margin-top: 1.75rem;
+    border-radius: 9px;
+    line-height: 0;
+    transition:
+      opacity 0.3s var(--ease-out-soft),
+      transform 0.3s var(--ease-out-soft);
+  }
+
+  .badgerdr-badge img {
+    height: auto;
+  }
+
+  .badgerdr-badge:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+
+  .badgerdr-badge:focus-visible {
+    outline: var(--footer-focus-width) solid var(--footer-focus-color);
+    outline-offset: 3px;
+  }
+
   /* Social Links */
   .social-eyebrow {
     color: var(--text-faint);
@@ -494,7 +535,8 @@
   /* Reduced Motion */
   @media (prefers-reduced-motion: reduce) {
     .work-with-me:hover,
-    .social-link:hover {
+    .social-link:hover,
+    .badgerdr-badge:hover {
       transform: none;
     }
 
