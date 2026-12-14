@@ -1,82 +1,105 @@
 ---
-import Button from './Button.astro'
+import PageHeader from './PageHeader.astro'
 import Project from './Project.astro'
 import {getCollection} from 'astro:content'
 
-export interface Props {
-  isHomePage?: boolean
-}
-
-const {isHomePage = false} = Astro.props
-
-// On the home page this section sits under that page's own h1, so its heading is
-// an h2. On /projects/ it is the only heading on the page, and shipping that page
-// with no h1 at all left its main subject unstated to crawlers.
-const Heading = isHomePage ? 'h2' : 'h1'
-
-const allProjects = await getCollection('projects')
-const sortedProjects = allProjects.sort((a, b) => a.data.order - b.data.order)
-const projects = isHomePage ? sortedProjects.slice(0, 3) : sortedProjects
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order)
 ---
 
 <section class="projects-section">
-  <div class="projects-header">
-    <Heading>{isHomePage ? 'Digital Backyard' : 'Projects'}</Heading>
-    {isHomePage && (
-      <Button href="/projects/" variant="secondary" size="sm">
-        View all projects →
-      </Button>
-    )}
-  </div>
-
-  <div class="projects-container">
-    {projects.map(project => (
-      <Project
-        title={project.data.title}
-        description={project.data.description}
-        link={project.data.link}
-        image={project.data.image}
-        tags={project.data.tags}
-        sourceCode={project.data.sourceCode}
-      />
-    ))}
-  </div>
+  <PageHeader label="Projects" accent="games.">
+    Apps &amp;
+  </PageHeader>
+  <project-archive>
+    <div class="filter">
+      <span role="status">{projects.length} projects</span>
+      <button type="button" hidden>
+        Show all ×
+      </button>
+    </div>
+    <div class="projects-container">
+      {projects.map(project => (
+        <Project
+          title={project.data.title}
+          description={project.data.description}
+          link={project.data.link}
+          image={project.data.image}
+          tags={project.data.tags}
+          sourceCode={project.data.sourceCode}
+        />
+      ))}
+    </div>
+  </project-archive>
 </section>
 
+<script>
+  class ProjectArchive extends HTMLElement {
+    connectedCallback() {
+      const reset = this.querySelector<HTMLButtonElement>('.filter button')!
+      const status = this.querySelector<HTMLElement>('[role=status]')!
+      const tags = this.querySelectorAll<HTMLButtonElement>('[data-tag]')
+      const projects = this.querySelectorAll<HTMLElement>('.project-item')
+      const filter = (value?: string) => {
+        let count = 0
+        projects.forEach(project => {
+          const match =
+            !value ||
+            Array.from(project.querySelectorAll<HTMLElement>('[data-tag]')).some(
+              tag => tag.dataset.tag === value,
+            )
+          project.hidden = !match
+          if (match) count++
+        })
+        tags.forEach(tag => tag.setAttribute('aria-pressed', String(tag.dataset.tag === value)))
+        status.textContent = [value, `${count} project${count === 1 ? '' : 's'}`]
+          .filter(Boolean)
+          .join(' · ')
+        reset.hidden = !value
+        if (value) {
+          reset.focus({preventScroll: true})
+          this.scrollIntoView()
+        }
+      }
+      tags.forEach(tag => {
+        tag.disabled = false
+        tag.onclick = () =>
+          filter(tag.getAttribute('aria-pressed') === 'true' ? undefined : tag.dataset.tag)
+      })
+      reset.onclick = () => {
+        filter()
+        this.querySelector('a')?.focus({preventScroll: true})
+      }
+    }
+  }
+  customElements.define('project-archive', ProjectArchive)
+</script>
+
 <style>
-  .projects-section {
-    padding: 60px 0;
+  project-archive {
+    display: block;
+    scroll-margin-top: 100px;
+    padding-bottom: 80px;
   }
-
-  .projects-header {
-    margin-bottom: 32px;
+  .filter {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
+    align-items: center;
+    min-height: 54px;
+    border-block: 1px solid var(--border-soft);
+    margin-bottom: 36px;
+    color: var(--text-muted);
+    font-size: 0.875rem;
   }
-
-  .projects-header h1,
-  .projects-header h2 {
-    color: var(--text-primary);
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    font-style: italic;
-    font-weight: 400;
-    line-height: 1;
-    letter-spacing: -0.08em;
+  button {
+    background: transparent;
+    color: var(--amber);
+    border: none;
+    cursor: pointer;
+    padding: 10px 0 10px 12px;
   }
-
   .projects-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    gap: 24px;
-  }
-
-  @media (max-width: 768px) {
-    .projects-header {
-      flex-direction: column;
-      align-items: flex-start;
-    }
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 305px), 1fr));
+    gap: 56px 28px;
   }
 </style>

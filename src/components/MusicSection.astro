@@ -1,4 +1,5 @@
 ---
+import PageHeader from './PageHeader.astro'
 import {Icon} from 'astro-icon/components'
 import {fetchYouTubePlaylist, fallbackPlaylistData} from '../utils/youtube'
 
@@ -22,11 +23,9 @@ try {
 ---
 
 <section class="music-page">
-  <header class="page-header">
-    <span class="page-label">Music</span>
-    <h1 class="page-title">The soundtrack to my creative process</h1>
-    <p class="page-description">{musicData.description}</p>
-  </header>
+  <PageHeader label="Music" accent="repeat." description={musicData.description}>
+    On
+  </PageHeader>
 
   <div class="playlist-bar">
     <div class="playlist-meta">
@@ -83,6 +82,7 @@ try {
           </span>
           <span class="track-thumbnail">
             <img
+              data-artwork
               src={track.thumbnail}
               alt=""
               width="48"
@@ -150,38 +150,6 @@ try {
     color: var(--text-primary);
   }
 
-  /* ---------- Header ---------- */
-  .page-header {
-    padding: 40px 0;
-  }
-
-  .page-label {
-    display: inline-block;
-    color: var(--text-faint);
-    font-size: 0.75rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    margin-bottom: 16px;
-  }
-
-  .page-title {
-    font-size: clamp(2.25rem, 6vw, 3.5rem);
-    font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: -0.05em;
-    margin: 0 0 20px 0;
-    max-width: 16ch;
-  }
-
-  .page-description {
-    color: var(--text-dim);
-    font-size: 1.1rem;
-    line-height: 1.6;
-    margin: 0;
-    max-width: 52ch;
-  }
-
   /* ---------- Playlist bar ---------- */
   .playlist-bar {
     display: flex;
@@ -236,7 +204,7 @@ try {
   }
 
   .action:focus-visible {
-    outline: 2px solid var(--indigo-300);
+    outline: 2px solid var(--amber);
     outline-offset: 2px;
   }
 
@@ -302,7 +270,7 @@ try {
   }
 
   .track-item:focus-visible {
-    outline: 2px solid var(--indigo-300);
+    outline: 2px solid var(--amber);
     outline-offset: -2px;
   }
 
@@ -337,6 +305,9 @@ try {
   }
 
   .track-thumbnail {
+    background:
+      url('../assets/resonance.svg') center / auto 100% no-repeat,
+      #110e0b;
     display: block;
     width: 48px;
     height: 48px;
@@ -386,12 +357,12 @@ try {
   /* Whichever track the player is on. */
   .track-row[data-playing='true'] .track-title,
   .track-row[data-playing='true'] .track-index {
-    color: var(--indigo-300);
+    color: var(--amber);
   }
 
   .track-row[data-playing='true'] .track-play {
     opacity: 1;
-    color: var(--indigo-300);
+    color: var(--amber);
   }
 
   .track-row[data-playing='true'] .track-number {
@@ -495,7 +466,7 @@ try {
   }
 
   .close-player:focus-visible {
-    outline: 2px solid var(--indigo-300);
+    outline: 2px solid var(--amber);
     outline-offset: 2px;
   }
 
@@ -512,10 +483,6 @@ try {
 
   /* ---------- Responsive ---------- */
   @media (max-width: 768px) {
-    .page-header {
-      padding: 24px 0 32px;
-    }
-
     .playlist-bar {
       flex-direction: column;
       align-items: stretch;
@@ -567,6 +534,8 @@ try {
 </style>
 
 <script>
+  import '../scripts/artwork-fallback'
+
   // YouTube IFrame Player API
   declare global {
     interface Window {

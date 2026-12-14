@@ -1,5 +1,5 @@
 ---
-// Footer.astro - Enhanced version with TypeScript types and improved HTML
+import {Icon} from 'astro-icon/components'
 ---
 
 <footer role="contentinfo" aria-label="Site footer">
@@ -7,32 +7,24 @@
 
   <div class="footer-content">
     <section class="footer-left" aria-labelledby="footer-tagline">
-      <h2 id="footer-tagline" class="footer-tagline">
-        I do all that and more.
+      <h2 id="footer-tagline" class="footer-tagline circuit-text">
+        Say hello.
       </h2>
-
-      <a
-        href="https://cal.com/soham-sarkar-work"
-        class="work-with-me"
-        aria-describedby="cta-description"
-      >
-        Work with me!
+      <a href="mailto:sohamsarkar.work@gmail.com" class="email">
+        sohamsarkar.work@gmail.com <Icon name="arrow-right" />
       </a>
-      <span id="cta-description" class="visually-hidden">
-        Schedule a consultation call
-      </span>
 
       <address class="location-info" aria-label="Location information">
         <div class="coordinates" aria-label="Geographic coordinates">
           <div class="coordinate-line">
             <span class="coordinate-value" data-target="12.9716" aria-label="Latitude">
-              0.0000
+              12.9716
             </span>
             ° N
           </div>
           <div class="coordinate-line">
             <span class="coordinate-value" data-target="77.5946" aria-label="Longitude">
-              0.0000
+              77.5946
             </span>
             ° E
           </div>
@@ -68,30 +60,6 @@
         elsewhere
       </h3>
       <nav class="social-links" aria-label="Social media profiles">
-        <a
-          href="https://sohamsarkar.work"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Visit sohamsarkar.work (opens in new tab)"
-          class="social-link"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="20"
-            height="20"
-            viewBox="0 0 20 20"
-            fill="none"
-            aria-hidden="true"
-            class="social-icon"
-          >
-            <path
-              d="M10 1.875a8.125 8.125 0 1 0 0 16.25c1.68 0 3.445-.506 4.721-1.354a.625.625 0 0 0-.692-1.041c-1.06.706-2.606 1.145-4.029 1.145A6.875 6.875 0 1 1 16.875 10c0 2.066-.85 2.5-1.562 2.5s-1.563-.434-1.563-2.5V6.875a.625.625 0 1 0-1.25 0v.333a3.75 3.75 0 1 0 .463 5.086c.469.937 1.278 1.456 2.35 1.456 1.76 0 2.812-1.402 2.812-3.75A8.133 8.133 0 0 0 10 1.875M10 12.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5"
-              fill="currentColor"
-            ></path>
-          </svg>
-          <span class="social-text">sohamsarkar.work</span>
-        </a>
-
         <a
           href="https://github.com/sohhamm"
           target="_blank"
@@ -210,37 +178,20 @@
        identically without painting an opaque block over anything below. */
     --footer-bg-color: transparent;
     --footer-text-color: #fff;
-    --footer-text-secondary: #7f7f7f;
-    --footer-hover-bg: rgba(255, 255, 255, 0.1);
-    --footer-transition: all 0.3s ease;
     --footer-border-radius: 12px;
     --footer-spacing-xs: 0.25rem;
     --footer-spacing-sm: 0.5rem;
     --footer-spacing-md: 1rem;
     --footer-spacing-lg: 2rem;
-    --footer-spacing-xl: 4rem;
     --footer-focus-color: #fff;
     --footer-focus-width: 2px;
-  }
-
-  /* Accessibility - Screen reader only content */
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
   }
 
   /* Main Footer Styles */
   footer {
     background-color: var(--footer-bg-color);
     color: var(--footer-text-color);
-    padding: var(--footer-spacing-xl) var(--footer-spacing-lg) 0;
+    padding: 100px 0 0;
     position: relative;
     overflow: hidden;
     border-radius: var(--footer-border-radius);
@@ -252,13 +203,9 @@
     top: 0;
     left: 0;
     right: 0;
-    height: 1px;
-    background: linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0) 0%,
-      var(--footer-text-color) 50%,
-      rgba(255, 255, 255, 0) 100%
-    );
+    height: 56px;
+    background: var(--circuit-line) no-repeat center / min(100%, 380px) auto;
+    transform: scaleX(-1);
   }
 
   /* Layout */
@@ -280,7 +227,7 @@
 
   /* Typography */
   .footer-tagline {
-    color: var(--footer-text-color);
+    width: fit-content;
     font-size: clamp(2.5rem, 5vw, 3.5rem);
     font-style: italic;
     font-weight: 400;
@@ -289,27 +236,24 @@
     margin: 0 0 var(--footer-spacing-md) 0;
   }
 
-  /* Work With Me Button */
-  .work-with-me {
-    display: inline-block;
-    padding: var(--footer-spacing-sm) var(--footer-spacing-md);
-    border: 1px solid var(--footer-text-color);
-    border-radius: 2rem;
+  .email {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65em;
+    min-height: 44px;
+    color: var(--text-secondary);
+    font-size: clamp(0.875rem, 3.9vw, 1.125rem);
     text-decoration: none;
-    color: var(--footer-text-color);
-    font-size: var(--footer-spacing-md);
-    transition: var(--footer-transition);
-    margin-bottom: var(--footer-spacing-md);
   }
-
-  .work-with-me:hover {
-    background-color: var(--footer-hover-bg);
-    transform: translateY(-2px);
+  .email :global(svg) {
+    width: 1.1em;
+    height: 1.1em;
+    rotate: -45deg;
+    color: var(--amber);
   }
-
-  .work-with-me:focus-visible {
-    outline: var(--footer-focus-width) solid var(--footer-focus-color);
-    outline-offset: 2px;
+  .email:hover,
+  .email:focus-visible {
+    color: var(--amber);
   }
 
   /* Location Info */
@@ -482,9 +426,7 @@
 
   @media (max-width: 768px) {
     footer {
-      background-color: rgba(255, 255, 255, 0.035);
-      border-top: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 3rem 1.5rem 1rem;
+      padding-top: 80px;
     }
 
     .footer-content {
@@ -534,7 +476,6 @@
 
   /* Reduced Motion */
   @media (prefers-reduced-motion: reduce) {
-    .work-with-me:hover,
     .social-link:hover,
     .badgerdr-badge:hover {
       transform: none;

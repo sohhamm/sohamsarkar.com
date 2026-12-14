@@ -27,22 +27,29 @@ const {title, description, link, image, tags, sourceCode} = Astro.props
     />
   </div>
   <div class="project-content">
-    <h3>{title}</h3>
+    <h2>{title}</h2>
     <p>{description}</p>
     <div class="project-tags">
       {tags.map(tag => {
         const icon = getTechIcon(tag)
         return (
-          <span class="tag" data-tag={tag}>
+          <button
+            type="button"
+            disabled
+            class="tag"
+            data-tag={tag}
+            aria-pressed="false"
+            aria-label={`Filter by ${tag}`}
+          >
             {icon && <span class="tag-logo" aria-hidden="true" set:html={icon} />}
             {tag}
-          </span>
+          </button>
         )
       })}
     </div>
     <div class="project-links">
       <a href={link} target="_blank" rel="noopener noreferrer">
-        View Project →
+        View project ↗
       </a>
       <a
         href={sourceCode}
@@ -70,74 +77,74 @@ const {title, description, link, image, tags, sourceCode} = Astro.props
 </div>
 
 <style>
-  .project-item {
+  .project-item:not([hidden]) {
     display: flex;
     flex-direction: column;
-    border-radius: 24px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(0, 0, 0, 0.4);
-    overflow: hidden;
+    gap: 22px;
   }
-
   .project-image {
-    height: 200px;
+    aspect-ratio: 1.75;
     overflow: hidden;
+    border-radius: 12px;
+    background: var(--circuit-panel);
+    border: 1px solid var(--border-soft);
   }
-
   .project-image :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-
+  @media (prefers-reduced-motion: no-preference) {
+    .project-image :global(img) {
+      transition: scale 500ms var(--ease-out-soft);
+    }
+    .project-item:is(:hover, :focus-within) :global(img) {
+      scale: 1.035;
+    }
+  }
   .project-content {
-    padding: 24px;
+    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
   }
-
-  h3 {
-    color: #fff;
-    font-size: 2.5rem;
-    font-weight: 400;
-    line-height: 100%;
-    letter-spacing: -0.25rem;
+  h2 {
+    color: var(--text-primary);
+    font-size: clamp(1.4rem, 2vw, 1.7rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
   }
-
   p {
-    color: #fff;
-    font-size: 1rem;
-    font-weight: 400;
-    line-height: 150%;
-    letter-spacing: -0.1rem;
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    line-height: 1.6;
   }
-
   .project-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
   }
-
   .tag {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 5px 10px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 8px 10px;
+    background: #ffffff08;
+    border: 1px solid var(--border-soft);
     border-radius: 999px;
-    color: #fff;
+    color: var(--text-secondary);
     font-size: 0.8rem;
     line-height: 1;
-    transition:
-      background-color 0.3s ease,
-      border-color 0.3s ease;
   }
-
-  .tag:hover {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: rgba(255, 255, 255, 0.2);
+  .tag:enabled {
+    cursor: pointer;
+  }
+  .tag:enabled:hover,
+  .tag[aria-pressed='true'] {
+    background: #ffb47d0b;
+    color: var(--amber);
+    border-color: #ffb47d66;
   }
 
   /* Real vectors on transparent backgrounds — no plate needed behind them. */
@@ -151,29 +158,26 @@ const {title, description, link, image, tags, sourceCode} = Astro.props
     opacity: 0.75;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .tag {
-      transition: none;
-    }
-  }
-
   .project-links {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-top: auto;
+    padding-top: 4px;
+    border-top: 1px solid var(--border-soft);
   }
 
   a {
-    color: #fff;
+    color: var(--amber);
+    padding-block: 10px;
     text-decoration: none;
     font-size: 1rem;
     font-weight: 400;
-    transition: opacity 0.3s ease;
+    display: inline-flex;
   }
 
   a:hover {
-    opacity: 0.8;
+    color: white;
   }
 
   .source-code-link svg {

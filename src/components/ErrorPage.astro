@@ -1,0 +1,107 @@
+---
+import Layout from '../layouts/layout.astro'
+import Button from './Button.astro'
+import {Icon} from 'astro-icon/components'
+
+interface Props {
+  code: 404 | 500
+  title: string
+  description: string
+  error?: unknown
+}
+
+const {code, title, description, error} = Astro.props
+const content = {title: `${code} - ${title} | Soham Sarkar`, description, noindex: true}
+---
+
+<Layout content={content}>
+  <section>
+    <div class="code circuit-text">{code}</div>
+    <h1>{title}</h1>
+    <p>{description}</p>
+    {error instanceof Error && (
+      <details>
+        <summary>Technical details</summary>
+        <code>{error.message}</code>
+      </details>
+    )}
+    <div class="actions">
+      <Button href="/">
+        <Icon name="home" /> Back home
+      </Button>
+      {code === 404 ? (
+        <Button href="/projects/" variant="secondary">
+          View projects <Icon name="arrow-right" />
+        </Button>
+      ) : (
+        <a href="" data-astro-reload>
+          Try again <Icon name="arrow-right" />
+        </a>
+      )}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  section {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 20px;
+    min-height: 75svh;
+    padding: 48px 0 80px;
+    text-align: center;
+  }
+  .code {
+    position: relative;
+    font-size: clamp(6rem, 16vw, 11rem);
+    line-height: 1.25;
+    letter-spacing: -0.08em;
+  }
+  .code::before,
+  .code::after {
+    content: '';
+    position: absolute;
+    inset: 0 100% 0 auto;
+    width: min(25vw, 350px);
+    background: var(--circuit-line) center / contain no-repeat;
+  }
+  .code::after {
+    left: 100%;
+    scale: -1 1;
+  }
+  h1 {
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    font-weight: 400;
+    letter-spacing: -0.06em;
+    line-height: 1.14;
+  }
+  p,
+  details {
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 48ch;
+    overflow-wrap: anywhere;
+  }
+  .actions,
+  a {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+  .actions {
+    margin-top: 18px;
+  }
+  a {
+    padding: 12px;
+  }
+  a :global(svg) {
+    width: 18px;
+    height: 18px;
+    color: var(--amber);
+  }
+</style>

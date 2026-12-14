@@ -97,7 +97,9 @@ const DEFAULT_SCENARIO = 'realistic'
             <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
           </svg>
         </div>
-        <h1 class="lock-title">Private page</h1>
+        <h1 class="lock-title">
+          Private <em class="circuit-text">page</em>
+        </h1>
         <p class="lock-subtitle">Enter the password to continue</p>
         <input
           class="lock-input"
@@ -118,7 +120,9 @@ const DEFAULT_SCENARIO = 'realistic'
     <section class="plan">
       <header class="plan-header">
         <p class="section-label">Every month</p>
-        <h1 class="plan-title">Investment Plan</h1>
+        <h1 class="plan-title">
+          Investment <em class="circuit-text">Plan</em>
+        </h1>
       </header>
 
       <div class="scenario-tabs" role="tablist" aria-label="Month scenario">
@@ -254,8 +258,7 @@ const DEFAULT_SCENARIO = 'realistic'
     align-items: center;
     gap: 12px;
     padding: 40px 32px;
-    background: var(--surface-overlay-soft);
-    backdrop-filter: blur(10px);
+    background: var(--circuit-panel);
     border: 1px solid var(--border-soft);
     border-radius: 24px;
     text-align: center;
@@ -270,7 +273,7 @@ const DEFAULT_SCENARIO = 'realistic'
     border-radius: 14px;
     background: var(--surface-overlay-soft);
     border: 1px solid var(--border-soft);
-    color: var(--indigo-300);
+    color: var(--amber);
     margin-bottom: 4px;
   }
 
@@ -281,7 +284,7 @@ const DEFAULT_SCENARIO = 'realistic'
 
   .lock-title {
     font-size: 1.5rem;
-    font-weight: 600;
+    font-weight: 400;
     letter-spacing: -0.03rem;
     color: var(--text-primary);
   }
@@ -356,12 +359,8 @@ const DEFAULT_SCENARIO = 'realistic'
 
   .plan-title {
     font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: 700;
-    letter-spacing: -0.045rem;
-    background: linear-gradient(to right, #fff, #a5b4fc);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    font-weight: 400;
+    letter-spacing: -0.06em;
   }
 
   /* ---------- Scenario tabs ---------- */
@@ -390,8 +389,8 @@ const DEFAULT_SCENARIO = 'realistic'
   }
 
   .scenario-tab[data-active='true'] {
-    background: var(--surface-overlay-hover);
-    border-color: var(--border-medium);
+    background: #ffb47d0c;
+    border-color: #ffb47d54;
     transform: translateY(-2px);
   }
 
@@ -546,7 +545,7 @@ const DEFAULT_SCENARIO = 'realistic'
   .person-total {
     font-size: 1rem;
     font-weight: 500;
-    color: var(--indigo-300);
+    color: var(--amber);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }

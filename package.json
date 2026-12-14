@@ -23,19 +23,19 @@
     "seo:indexnow": "bun scripts/seo/indexnow.ts"
   },
   "dependencies": {
-    "@astrojs/sitemap": "3.7.7",
-    "@astrojs/vercel": "12.0.0",
+    "@astrojs/sitemap": "3.7.8",
+    "@astrojs/vercel": "12.0.1",
     "@vercel/analytics": "^2.0.1",
-    "astro": "7.4.14",
+    "astro": "7.5.1",
     "astro-icon": "^1.2.0",
-    "motion": "^15.0.1",
+    "motion": "^15.0.2",
     "three": "^0.187.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/three": "^0.187.0",
-    "oxlint": "^1.96.0",
-    "prettier": "^3.10.2",
+    "oxlint": "^1.97.0",
+    "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "sharp": "^0.35.6",
     "subset-font": "^2.10.0",

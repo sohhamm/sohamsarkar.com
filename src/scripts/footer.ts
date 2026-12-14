@@ -91,7 +91,6 @@ class FooterAnimationController {
   private coordinateElements: NodeListOf<CoordinateElement>
   private tickers: NumberTicker[] = []
   private observer: IntersectionObserver | null = null
-  private observedTarget: Element | null = null
   private config: AnimationConfig
 
   constructor(config: Partial<AnimationConfig> = {}) {
@@ -132,6 +131,7 @@ class FooterAnimationController {
         delay: index * this.config.staggerDelay,
       })
 
+      ticker.reset()
       this.tickers.push(ticker)
     })
   }
@@ -144,8 +144,6 @@ class FooterAnimationController {
       this.startAnimation()
       return
     }
-
-    this.observedTarget = target
 
     const options: IntersectionObserverInit = {
       threshold: this.config.threshold,
@@ -187,7 +185,6 @@ class FooterAnimationController {
   destroy(): void {
     this.tickers.forEach(ticker => ticker.destroy())
     this.tickers = []
-    this.observedTarget = null
 
     if (this.observer) {
       this.observer.disconnect()
@@ -199,6 +196,7 @@ class FooterAnimationController {
 let controller: FooterAnimationController | null = null
 
 function initializeFooterAnimations(): void {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   // footer is transition:persist, so keep the controller as long as it still
   // points at live nodes — rebuild only if the footer DOM was replaced
   if (controller?.isAttached()) return

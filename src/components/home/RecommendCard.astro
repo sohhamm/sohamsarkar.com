@@ -27,16 +27,17 @@ const shareText = recommendation.shareText || getDefaultShareText(recommendation
     data-recommend-card
     style={`--category-bg: ${colors.bg}; --category-border: ${colors.border}; --category-text: ${colors.text};`}
   >
-    <div class="card-logo-container" data-logo-container>
+    <div class="card-logo-container" data-logo-container aria-hidden="true">
+      <span class="monogram">{recommendation.title[0]}</span>
       <img
         src={logoUrl}
-        alt={`${recommendation.title} logo`}
+        alt=""
         class="card-logo"
         width="64"
         height="64"
         loading="lazy"
         decoding="async"
-        data-logo
+        data-artwork
       />
     </div>
 
@@ -120,12 +121,11 @@ const shareText = recommendation.shareText || getDefaultShareText(recommendation
     width: 100%;
     border-radius: 16px;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(0, 0, 0, 0.5);
+    background: var(--circuit-panel);
     overflow: hidden;
     cursor: pointer;
     text-decoration: none;
     color: inherit;
-    backdrop-filter: blur(16px);
     transition:
       transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
       border-color 0.3s ease;
@@ -168,10 +168,20 @@ const shareText = recommendation.shareText || getDefaultShareText(recommendation
     width: 100%;
     height: 120px;
     padding: 24px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
+    background:
+      radial-gradient(ellipse at 50% 45%, var(--category-bg), transparent 72%),
+      radial-gradient(circle, #ffffff1c 0.65px, transparent 1px) center / 16px 16px;
     overflow: hidden;
   }
 
+  .monogram {
+    color: var(--category-text);
+    font-size: 2rem;
+    font-style: italic;
+  }
+  .card-logo-container:has(img) .monogram {
+    display: none;
+  }
   .card-logo {
     width: 64px;
     height: 64px;
@@ -300,7 +310,7 @@ const shareText = recommendation.shareText || getDefaultShareText(recommendation
     border: 1px solid rgba(255, 255, 255, 0.1);
     background: rgba(0, 0, 0, 0.7);
     backdrop-filter: blur(8px);
-    color: #71717a;
+    color: var(--text-muted);
     cursor: pointer;
     opacity: 0;
     transform: scale(0.9);
@@ -313,7 +323,7 @@ const shareText = recommendation.shareText || getDefaultShareText(recommendation
     z-index: 10;
   }
 
-  .recommend-card-wrapper:hover .share-button {
+  .recommend-card-wrapper:is(:hover, :focus-within) .share-button {
     opacity: 1;
     transform: scale(1);
   }
@@ -478,6 +488,8 @@ const shareText = recommendation.shareText || getDefaultShareText(recommendation
 </style>
 
 <script>
+  import '../../scripts/artwork-fallback'
+
   function initShareButtons() {
     const shareButtons = document.querySelectorAll<HTMLButtonElement>('[data-share-button]')
 
@@ -519,13 +531,5 @@ const shareText = recommendation.shareText || getDefaultShareText(recommendation
     })
   }
 
-  // Initialize on load
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initShareButtons)
-  } else {
-    initShareButtons()
-  }
-
-  // Re-initialize on Astro page transitions
   document.addEventListener('astro:page-load', initShareButtons)
 </script>

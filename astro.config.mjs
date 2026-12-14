@@ -70,7 +70,7 @@ export default defineConfig({
   // /recommendations was live and may be linked externally. Target the slashed
   // form so the hop lands on the canonical URL instead of chaining into the
   // trailing-slash redirect.
-  redirects: {'/recommendations': '/referrals/'},
+  redirects: {'/recommendations': '/referrals/', '/work': '/'},
   build: {
     // All of this site's CSS is ~5 KB gzipped, and 'auto' still left the two
     // page stylesheets as separate <link>s — two render-blocking round trips

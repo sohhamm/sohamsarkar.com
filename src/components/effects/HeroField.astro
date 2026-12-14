@@ -1,79 +1,314 @@
 ---
-// Enhancement only. The plate this sits over is the LCP image and the whole
-// experience without JS, without WebGL, or with reduced motion asked for —
-// nothing below is required for the hero to be complete.
-//
-// `gridSrc` is the build-time luminance grid for the plate
-// (bun scripts/luma-grid.mjs src/assets/<plate>.png).
-interface Props {
-  gridSrc: string
-}
+import {getImage} from 'astro:assets'
+import original from '../../assets/hero-blackhole.png'
 
-const {gridSrc} = Astro.props
+// Only requested if animation is disabled or WebGL can't start.
+const poster = await getImage({src: original, width: 1600, format: 'webp'})
 ---
 
-<canvas class="hero-field" data-hero-field data-grid-src={gridSrc} aria-hidden="true"></canvas>
+<hero-field>
+  <div class="sky" style={{'--poster': `url("${poster.src}")`}}>
+    <button
+      type="button"
+      class="orbit"
+      disabled
+      aria-label="Pulse the black hole"
+      aria-description="Drag or use the arrow keys to orbit. Press Home to reset the view."
+    >
+      <canvas data-hero-field aria-hidden="true"></canvas>
+    </button>
+  </div>
+  <div class="controls" role="group" aria-label="Black hole animation">
+    <span class="hint" aria-hidden="true">
+      <svg width="19" height="19" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-25 12 12)"></ellipse>
+        <path d="M5.5 10a7 7 0 0 1 13-.7M5.5 14.7a7 7 0 0 0 13-.7"></path>
+      </svg>
+      Drag to orbit
+    </span>
+    <button type="button" data-reset>
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 11a8 8 0 1 1 1.5 6M4 5v6h6"></path>
+      </svg>
+      Reset orbit
+    </button>
+    <button type="button" data-ascii aria-pressed="false" title="Toggle ASCII view">
+      <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="m6 6-4 4 4 4m8-8 4 4-4 4M12 3 8 17"></path>
+      </svg>
+      ASCII
+    </button>
+    <button type="button" data-pause aria-label="Pause animation" title="Pause animation">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        aria-hidden="true"
+        fill="currentColor"
+        stroke="none"
+      >
+        <path class="pause" d="M4 2.5h2.5v11H4zm5.5 0H12v11H9.5z"></path>
+        <path class="play" d="M4 2 14 8 4 14Z"></path>
+      </svg>
+    </button>
+  </div>
+</hero-field>
 
 <script>
-  // The chunk is only fetched once the hero is actually approaching — it is
-  // never on the critical path for the image underneath.
-  function initHeroField() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  class HeroField extends HTMLElement {
+    private observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return
+      this.observer.disconnect()
+      import('./hero-field')
+        .then(({mountHeroField}) => {
+          if (this.isConnected && !this.dispose && !this.motion.matches) {
+            this.dispose = mountHeroField(this)
+            this.classList.toggle('static', !this.dispose)
+          }
+        })
+        .catch(() => this.classList.add('static'))
+    })
+    private motion = matchMedia('(prefers-reduced-motion: reduce)')
+    private dispose?: () => void
+    private sync = () => {
+      if (!this.motion.matches) this.observer.observe(this)
+      else this.stop()
+    }
 
-    const canvases = document.querySelectorAll<HTMLCanvasElement>(
-      '[data-hero-field]:not([data-mounted])',
-    )
-    if (!canvases.length) return
+    connectedCallback() {
+      this.motion.addEventListener('change', this.sync)
+      this.sync()
+    }
 
-    const observer = new IntersectionObserver(
-      entries => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue
-          observer.unobserve(entry.target)
-          import('./hero-field').then(({mountHeroField}) =>
-            mountHeroField(entry.target as HTMLCanvasElement),
-          )
-        }
-      },
-      {rootMargin: '200px'},
-    )
+    disconnectedCallback() {
+      this.motion.removeEventListener('change', this.sync)
+      this.stop()
+    }
 
-    canvases.forEach(canvas => observer.observe(canvas))
+    private stop() {
+      this.observer.disconnect()
+      this.dispose?.()
+      this.dispose = undefined
+      this.classList.remove('live', 'paused')
+    }
   }
 
-  initHeroField()
-  document.addEventListener('astro:page-load', initHeroField)
+  customElements.define('hero-field', HeroField)
 </script>
 
 <style>
-  /*
-    Position and size are written by the script, which measures the plate's
-    <img> so the canvas lands on the artwork exactly. Mirroring the image's
-    breakpoint table here instead would be one more thing to keep in sync.
-  */
-  .hero-field {
+  hero-field {
     position: absolute;
-    left: 0;
-    top: 0;
+    inset: 0;
+  }
+
+  .sky {
+    position: absolute;
+    inset: 0 0 0 36%;
+    overflow: hidden;
+    pointer-events: none;
+    mask-image:
+      linear-gradient(111deg, transparent calc(50% - 21vw), #000 calc(50% - 7vw)),
+      linear-gradient(transparent, #000 11%, #000 87%, transparent);
+    mask-composite: intersect;
+  }
+
+  @media (min-width: 841px) and (max-width: 1100px) {
+    .sky {
+      mask-image:
+        linear-gradient(100deg, transparent 23%, #000 40%),
+        linear-gradient(transparent, #000 11%, #000 87%, transparent);
+    }
+  }
+
+  .sky::before {
+    content: '';
+    background: var(--poster) center / contain no-repeat;
+    aspect-ratio: 3763 / 2074;
+    position: absolute;
+    top: 50%;
+    left: 60%;
+    translate: -50% -50%;
+    rotate: -5deg;
+    width: min(212%, 344svh);
+    max-width: none;
+    height: auto;
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    hero-field:not(.static) .sky::before {
+      content: none;
+      background-image: none;
+    }
+  }
+
+  .orbit {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    max-width: none;
-    /* The one thing the script does not measure. It registers the canvas to
-       the image's untilted layout box, and this leans the two by the same
-       inherited angle — so image uv and canvas uv stay one space. */
-    rotate: var(--hero-tilt, 0deg);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 1.2s var(--ease-out-soft);
+    padding: 0;
+    border: none;
+    background: none;
+    touch-action: pan-y pinch-zoom;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  .hero-field.is-ready {
+  .orbit:focus-visible {
+    outline: none;
+  }
+
+  .orbit:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: 12% 3% 12% 26%;
+    outline: 1px solid #ffb079;
+    border-radius: 20px;
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.45s ease-out;
+  }
+
+  .live canvas {
     opacity: 1;
   }
+  .live .orbit {
+    cursor: grab;
+    pointer-events: auto;
+  }
 
-  @media (prefers-reduced-motion: reduce) {
-    .hero-field {
-      display: none;
+  .live .orbit:active {
+    cursor: grabbing;
+  }
+
+  .controls {
+    position: absolute;
+    bottom: 28px;
+    right: var(--gutter);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    visibility: hidden;
+    color: #aba6a4;
+    font-size: 0.8125rem;
+  }
+
+  .live .controls {
+    visibility: visible;
+  }
+  .hint,
+  .controls button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    height: 44px;
+  }
+
+  .hint {
+    margin-right: 10px;
+  }
+  svg:not([stroke]) {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .controls button {
+    background: #111113ad;
+    border: 1px solid #ffffff30;
+    color: #d8d5d2;
+    border-radius: 30px;
+    min-width: 44px;
+    cursor: pointer;
+  }
+
+  .controls [data-reset] {
+    display: none;
+    color: #ffc39c;
+    background: transparent;
+    border: none;
+    margin-right: 10px;
+  }
+  .adjusted [data-reset] {
+    display: inline-flex;
+  }
+  .adjusted .hint {
+    display: none;
+  }
+  [data-ascii] {
+    padding-inline: 16px;
+  }
+  .controls button:hover,
+  .controls button:focus-visible {
+    color: white;
+    border-color: #ffffff90;
+  }
+  .controls button[aria-pressed='true'] {
+    color: #ffbf8c;
+    background: #ff83331c;
+    border-color: #ffae6b90;
+  }
+  .play,
+  .paused .pause {
+    display: none;
+  }
+  .paused .hint {
+    visibility: hidden;
+  }
+  .paused .play {
+    display: block;
+  }
+  .paused .orbit {
+    cursor: default;
+  }
+  hero-field:not(.live) .orbit {
+    visibility: hidden;
+  }
+
+  @media (max-height: 510px) and (min-width: 841px) {
+    .controls {
+      bottom: 8px;
+    }
+    .sky {
+      top: 52px;
+      bottom: 24px;
+    }
+  }
+
+  @media (max-width: 840px), (max-width: 1024px) and (orientation: portrait) {
+    hero-field {
+      position: relative;
+      flex: 1;
+      margin-inline: calc(-1 * var(--gutter));
+      width: 100vw;
+      display: flex;
+      flex-direction: column;
+    }
+    .sky {
+      position: relative;
+      inset: auto;
+      flex: 1;
+      min-height: clamp(268px, 77vw, 516px);
+      mask-image: linear-gradient(transparent 2%, #000 18%, #000 90%, transparent);
+    }
+    .sky::before {
+      width: 220%;
+      left: 50%;
+    }
+    .orbit:focus-visible::after {
+      inset: 16% 3%;
+    }
+    .controls {
+      position: static;
+      justify-content: center;
     }
   }
 </style>

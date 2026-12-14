@@ -1,3 +1,50 @@
+.circuit-text {
+  color: var(--amber);
+  font-weight: 400;
+  font-style: italic;
+  padding-inline-end: 0.12em;
+}
+
+@media (forced-colors: none) {
+  .circuit-text {
+    background: var(--circuit-gradient);
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8em;
+  font-size: clamp(0.75rem, 1vw, 0.875rem);
+  font-weight: 500;
+  color: #dad4cf;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 1.4em;
+  height: 1.4em;
+  background: var(--amber);
+  clip-path: polygon(
+    50% 0,
+    57% 33%,
+    65% 42%,
+    100% 50%,
+    65% 58%,
+    57% 67%,
+    50% 100%,
+    43% 67%,
+    35% 58%,
+    0 50%,
+    35% 42%,
+    43% 33%
+  );
+}
+
 .text-caption {
   font-size: 1.125rem;
   font-style: normal;

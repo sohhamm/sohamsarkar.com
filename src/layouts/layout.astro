@@ -20,7 +20,7 @@ interface Props {
   }
 }
 
-const {content} = Astro.props as Props
+const {content} = Astro.props
 const {title, description, ...rest} = content
 ---
 
@@ -33,7 +33,10 @@ const {title, description, ...rest} = content
     <Analytics />
 
     <Nav transition:persist />
-    <main class="main-content">
+    <main
+      class:list={['main-content', {'circuit-sky': Astro.url.pathname !== '/'}]}
+      data-theme="circuit"
+    >
       <div class="container">
         <slot />
         <Footer transition:persist />

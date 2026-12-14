@@ -1,0 +1,256 @@
+---
+import {Image} from 'astro:assets'
+import tiger from '../../assets/tiger-pfp.jpg'
+---
+
+<tiger-portrait>
+  <button type="button" disabled aria-label="ASCII tiger" aria-pressed="true">
+    <span class="portrait">
+      <Image src={tiger} alt="" width={600} height={1200} loading="eager" />
+      <canvas width="1200" height="1080" aria-hidden="true"></canvas>
+    </span>
+    <span class="switch" aria-hidden="true">
+      <span>&lt;/&gt;</span> ASCII
+    </span>
+  </button>
+</tiger-portrait>
+
+<script>
+  // Read the local illustration once at glyph resolution. The browser then
+  // reveals the ink underneath with a CSS mask, without a render loop.
+  function printTiger(image: HTMLImageElement, canvas: HTMLCanvasElement) {
+    const samples = document.createElement('canvas')
+    const w = 123
+    samples.width = w
+    const h = 78
+    samples.height = h
+    const grid = samples.getContext('2d')
+    const ctx = canvas.getContext('2d')
+    if (!grid || !ctx) return false
+    grid.drawImage(image, 0, 250, 600, 540, 0, 0, w, h)
+    const {data} = grid.getImageData(0, 0, w, h)
+    const letters = ' .:+/x*%=8#@'
+    // The portrait faces left in CSS. Counter-flip each character for reading.
+    ctx.setTransform(-1, 0, 0, 1, 0, 0)
+    ctx.font = 'bold 15px monospace'
+    ctx.textBaseline = 'middle'
+    ctx.textAlign = 'center'
+    for (let i = 0; i < w * h; i++) {
+      const r = data[i * 4],
+        g = data[i * 4 + 1],
+        b = data[i * 4 + 2]
+      const light = Math.min(1, (r * 0.3 + g * 0.5 + b * 0.2) / 200)
+      if (light < 0.09) continue
+      const x = ((i % w) + 0.5) * (canvas.width / w)
+      const y = (Math.floor(i / w) + 0.5) * (canvas.height / h)
+      const tint =
+        b > r ? (light > 0.68 ? '#cdf5ff' : '#74baff') : light > 0.68 ? '#fff0c8' : '#ff9959'
+      ctx.fillStyle = tint
+      ctx.globalAlpha = Math.min(1, light * 2.2)
+      ctx.fillText(letters[Math.round(light ** 0.74 * (letters.length - 1))], -x, y)
+    }
+    return true
+  }
+
+  class TigerPortrait extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector('button')!
+      const image = this.querySelector('img')!
+      const canvas = this.querySelector('canvas')!
+      image
+        .decode()
+        .then(() => {
+          if (!this.isConnected || !printTiger(image, canvas)) return
+          button.disabled = false
+          button.onclick = () => {
+            button.setAttribute(
+              'aria-pressed',
+              String(button.getAttribute('aria-pressed') !== 'true'),
+            )
+          }
+          button.onpointermove = event => {
+            if (event.pointerType !== 'mouse') return
+            const rect = button.getBoundingClientRect()
+            button.style.setProperty('--x', event.clientX - rect.left + 'px')
+            button.style.setProperty('--y', event.clientY - rect.top + 'px')
+          }
+        })
+        .catch(() => {
+          // The illustration remains visible when sampling is unavailable.
+        })
+    }
+  }
+  customElements.define('tiger-portrait', TigerPortrait)
+</script>
+
+<style>
+  tiger-portrait {
+    display: block;
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    background:
+      radial-gradient(ellipse 31% 42% at 69% 44%, #f1934121, transparent),
+      radial-gradient(ellipse 32% 38% at 32% 62%, #539dfe24, transparent);
+  }
+
+  tiger-portrait::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(circle, #b5d4ff4a 0.65px, transparent 1px) center / 16px 16px;
+    mask-image: radial-gradient(ellipse, #000, transparent 73%);
+  }
+
+  button {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 600 / 540;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: 12px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .portrait,
+  img,
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .portrait {
+    overflow: hidden;
+    scale: -1 1;
+    mask-image:
+      linear-gradient(90deg, transparent, #000 34%), linear-gradient(#000 70%, transparent 100%);
+    mask-composite: intersect;
+    /* Follow the silhouette of the ear, brow and muzzle in the source. */
+    clip-path: polygon(
+      0 37%,
+      9% 28%,
+      21% 22%,
+      32.5% 19%,
+      33.6% 15.4%,
+      36% 12.1%,
+      38% 12.2%,
+      46% 17.4%,
+      53% 16.6%,
+      59% 17.2%,
+      66.6% 20.8%,
+      76% 20.8%,
+      77% 26%,
+      84% 34%,
+      85% 36%,
+      85% 42%,
+      88% 49%,
+      89.4% 58%,
+      88% 63%,
+      86% 65%,
+      83% 66%,
+      78% 64%,
+      72% 62%,
+      78% 65%,
+      76% 70%,
+      72.5% 77%,
+      72% 80%,
+      67% 85%,
+      63% 87%,
+      69% 100%,
+      0 100%
+    );
+  }
+
+  img {
+    height: auto;
+    top: -46.2963%;
+  }
+
+  canvas {
+    background: #030405;
+    opacity: 0.56;
+  }
+
+  .portrait::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(
+        circle at 65.7% 39.6%,
+        #fff 0.25%,
+        #8be6ff 0.7%,
+        #48d6ff59 2.5%,
+        transparent 7%
+      ),
+      radial-gradient(ellipse 14% 0.4% at 65.7% 39.6%, #b6f9ffb0, transparent),
+      radial-gradient(circle at 84% 45.6%, #fff 0.2%, #8be6ff 0.45%, #48d6ff38 1.7%, transparent 4%);
+  }
+
+  button:disabled .portrait::after,
+  button[aria-pressed='false'] .portrait::after {
+    opacity: 0;
+  }
+  button[aria-pressed='true']:enabled img {
+    filter: brightness(1.38) saturate(1.18);
+  }
+
+  button:disabled canvas,
+  button:disabled .switch {
+    display: none;
+  }
+
+  .switch {
+    position: absolute;
+    right: 1%;
+    bottom: 5%;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    padding: 9px 15px;
+    border-radius: 30px;
+    background: #090808bb;
+    border: 1px solid #ffffff32;
+  }
+
+  .switch span {
+    color: var(--amber);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    canvas,
+    .portrait::after {
+      transition: opacity 320ms var(--ease-out-soft);
+    }
+    @media (hover: hover) {
+      button:hover canvas {
+        mask-image: radial-gradient(
+          circle at calc(100% - var(--x, 50%)) var(--y, 50%),
+          transparent 8%,
+          #000 35%
+        );
+      }
+    }
+  }
+  button[aria-pressed='false'] canvas {
+    opacity: 0;
+  }
+  button[aria-pressed='false'] .switch {
+    color: var(--text-dim);
+  }
+  button[aria-pressed='false'] .switch span {
+    color: currentColor;
+  }
+  button:hover .switch {
+    border-color: var(--amber);
+  }
+</style>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 124" fill="none">
+  <defs>
+    <linearGradient id="c">
+      <stop stop-color="#f79258" stop-opacity="0"/>
+      <stop offset=".28" stop-color="#e59869"/>
+      <stop offset=".5" stop-color="#ffe5be"/>
+      <stop offset=".69" stop-color="#91b8e3"/>
+      <stop offset="1" stop-color="#93a8e0" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="n">
+      <stop stop-color="#fff7e9"/>
+      <stop offset=".1" stop-color="#ffc380" stop-opacity=".6"/>
+      <stop offset=".49" stop-color="#fb772a" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#ed7d2e" stop-opacity="0"/>
+    </radialGradient>
+    <path id="wire" d="M0 63C141 55 160 49 219 62S290 83 340 67Q355 62 401 62H512L535 39H662L686 63H800"/>
+    <path id="strand" d="M0 57C148 62 182 100 238 70S316 39 348 53Q372 62 401 62H560L579 81H635L653 63H800"/>
+    <path id="nerve" d="M0 72C162 72 174 6 269 56S341 62 401 62H477L514 99H592L604 87H800"/>
+  </defs>
+  <g stroke="url(#c)" stroke-width=".85">
+    <use href="#wire" opacity=".78"/>
+    <use href="#strand" opacity=".62"/>
+    <use href="#nerve" opacity=".56"/>
+    <g opacity=".32">
+      <path d="M0 61C107 64 145 59 191 69S297 122 351 75Q366 62 401 62H493L520 89H563L571 81"/>
+      <path d="M0 64C165 59 191 102 257 74S324 35 357 55Q372 62 401 62H446L469 39H509L526 22H626L666 62H800"/>
+      <path d="M0 81C197 81 187 15 292 50Q331 61 401 62H800"/>
+      <path d="M0 48C185 48 196 110 286 68S355 62 401 62H500L513 49H638L683 94H800"/>
+    </g>
+    <g stroke-dasharray="1 5" stroke-width="2.4">
+      <use href="#strand"/>
+      <use href="#nerve" transform="translate(0 -5)"/>
+      <use href="#wire" transform="translate(0 4)"/>
+    </g>
+  </g>
+  <g fill="url(#n)">
+    <circle cx="401" cy="62" r="41"/><circle cx="238" cy="70" r="14"/><circle cx="340" cy="67" r="17"/>
+  </g>
+  <g fill="#ffdeb5">
+    <path d="M401 51Q402 61 412 62Q402 63 401 73Q400 63 390 62Q400 61 401 51Z"/>
+    <circle cx="238" cy="70" r="2.4"/><circle cx="340" cy="67" r="2"/><circle cx="199" cy="39" r="1.8"/>
+  </g>
+  <g stroke="#c0e6ff" fill="#161c22">
+    <circle cx="535" cy="39" r="3"/><circle cx="592" cy="99" r="2"/><circle cx="560" cy="62" r="2"/>
+    <path d="M635 77v8m-4-4h8M518 17v10m-5-5h10"/>
+  </g>
+</svg>

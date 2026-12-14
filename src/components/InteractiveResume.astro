@@ -233,10 +233,10 @@ const experiences = resumeData.experiences.map(exp => ({
 <div class="resume-wrapper">
   <div class="resume-header">
     <div class="avatar">
-      <Image src={resumeData.profile.avatar} alt={resumeData.profile.name} width={80} height={80} />
+      <Image src={resumeData.profile.avatar} alt="" width={80} height={80} />
     </div>
     <div class="header-content">
-      <h1 class="name">{resumeData.profile.name}</h1>
+      <h1 class="name circuit-text">{resumeData.profile.name}</h1>
       <p class="title">{resumeData.profile.title}</p>
     </div>
     <a href={resumeData.profile.pdfUrl} target="_blank" class="download-btn">
@@ -334,7 +334,7 @@ const experiences = resumeData.experiences.map(exp => ({
   .resume-wrapper {
     max-width: 800px;
     margin: 0 auto;
-    padding: 40px 20px 80px;
+    padding: 56px 0 80px;
     color: #fff;
   }
 
@@ -368,15 +368,14 @@ const experiences = resumeData.experiences.map(exp => ({
   }
 
   .name {
-    font-size: 2rem;
-    font-weight: 500;
+    font-size: clamp(2rem, 4vw, 2.8rem);
     letter-spacing: -0.05em;
     line-height: 1.2;
     margin-bottom: 4px;
   }
 
   .title {
-    color: #7f7f7f;
+    color: var(--text-dim);
     font-size: 1rem;
     font-weight: 400;
   }
@@ -387,7 +386,7 @@ const experiences = resumeData.experiences.map(exp => ({
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: #fff;
     text-decoration: none;
-    border-radius: 8px;
+    border-radius: 32px;
     font-size: 0.875rem;
     font-family: inherit;
     transition: all 0.2s ease;
@@ -401,16 +400,25 @@ const experiences = resumeData.experiences.map(exp => ({
   /* Navigation */
   .resume-nav {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 8px;
     margin-bottom: 40px;
   }
 
+  .resume-nav::after {
+    content: '';
+    flex: 1;
+    height: 48px;
+    background: var(--circuit-line) center / contain no-repeat;
+  }
+
   .nav-btn {
-    padding: 8px 16px;
+    padding: 10px clamp(6px, 2vw, 16px);
     background: transparent;
     border: 1px solid transparent;
-    color: #7f7f7f;
-    border-radius: 6px;
+    color: var(--text-dim);
+    border-radius: 32px;
     cursor: pointer;
     font-family: inherit;
     font-size: 0.875rem;
@@ -422,9 +430,9 @@ const experiences = resumeData.experiences.map(exp => ({
   }
 
   .nav-btn.active {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 255, 255, 0.1);
-    color: #fff;
+    background: #ffb47d0c;
+    border-color: #ffb47d54;
+    color: var(--amber);
   }
 
   /* Sections */
@@ -488,7 +496,7 @@ const experiences = resumeData.experiences.map(exp => ({
   }
 
   .tenure {
-    color: #7f7f7f;
+    color: var(--text-dim);
     font-size: 0.875rem;
   }
 
@@ -521,7 +529,8 @@ const experiences = resumeData.experiences.map(exp => ({
     top: 8px;
     width: 7px;
     height: 7px;
-    background: rgba(255, 255, 255, 0.4);
+    background: var(--amber);
+    box-shadow: 0 0 10px #ffae6570;
     border-radius: 50%;
     z-index: 1;
   }
@@ -540,7 +549,7 @@ const experiences = resumeData.experiences.map(exp => ({
   }
 
   .role-period {
-    color: #7f7f7f;
+    color: var(--text-dim);
     font-size: 0.8125rem;
   }
 
@@ -565,7 +574,7 @@ const experiences = resumeData.experiences.map(exp => ({
     content: '·';
     position: absolute;
     left: 0;
-    color: #7f7f7f;
+    color: var(--text-dim);
   }
 
   /* Skills */
@@ -578,7 +587,7 @@ const experiences = resumeData.experiences.map(exp => ({
   .skill-group h3 {
     font-size: 0.875rem;
     font-weight: 500;
-    color: #7f7f7f;
+    color: var(--text-dim);
     margin-bottom: 12px;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -619,14 +628,17 @@ const experiences = resumeData.experiences.map(exp => ({
   }
 
   .education-item .period {
-    color: #7f7f7f;
+    color: var(--text-dim);
     font-size: 0.8125rem;
   }
 
   /* Responsive */
   @media (max-width: 640px) {
+    .resume-nav::after {
+      display: none;
+    }
     .resume-wrapper {
-      padding: 24px 16px 60px;
+      padding: 40px 0 60px;
     }
 
     .resume-header {

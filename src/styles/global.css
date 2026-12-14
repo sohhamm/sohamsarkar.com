@@ -114,6 +114,37 @@ body {
   color: white;
 }
 
+::selection {
+  background: #ffbd87;
+  color: #160f0a;
+}
+
+:focus-visible {
+  outline-color: var(--amber);
+  outline-offset: 4px;
+}
+
+/* A single, bounded background behind the opening of each inner page. */
+.circuit-sky {
+  isolation: isolate;
+  position: relative;
+}
+
+.circuit-sky::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0 0 auto;
+  height: min(760px, 100%);
+  background:
+    url('../assets/starlight.svg') 40% 22%,
+    radial-gradient(ellipse at 78% 23%, #e2803714, transparent 42%),
+    radial-gradient(ellipse at 15% 58%, #73b2ff0a, transparent 36%);
+  mask-image: linear-gradient(transparent, #000 20%, #000 60%, transparent);
+  opacity: 0.65;
+}
+
 /*
   Scroll reveal.
 

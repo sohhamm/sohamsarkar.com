@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../components/PageHeader.astro'
 import Layout from '../layouts/layout.astro'
 import {Icon} from 'astro-icon/components'
 
@@ -31,10 +32,9 @@ const bankDetails = {
 <Layout content={content}>
   <section class="llp-hero">
     <div class="container">
-      <div class="hero-content">
-        <h1 class="hero-title">Pochita Technologies LLP</h1>
-        <p class="hero-subtitle">Banking Details</p>
-      </div>
+      <PageHeader label="Banking details" accent="Technologies LLP">
+        Pochita
+      </PageHeader>
 
       <div class="bank-details-card">
         <div class="card-header">
@@ -138,64 +138,20 @@ const bankDetails = {
 </Layout>
 
 <style>
-  .llp-hero {
-    min-height: 100vh;
-    padding: 120px 0 60px;
-    display: flex;
-    align-items: center;
-    position: relative;
-  }
-
   .container {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 0 20px;
     width: 100%;
-  }
-
-  .hero-content {
-    text-align: center;
-    margin-bottom: 48px;
-  }
-
-  .hero-title {
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 700;
-    letter-spacing: -0.045rem;
-    margin-bottom: 12px;
-    background: linear-gradient(to right, #fff, #a5b4fc);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .hero-subtitle {
-    font-size: 1.125rem;
-    color: rgba(255, 255, 255, 0.7);
-    letter-spacing: -0.02rem;
+    max-width: 860px;
+    margin: 0 auto;
+    padding-bottom: 72px;
   }
 
   .bank-details-card {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(20px);
+    background: var(--circuit-panel);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 24px;
+    border-radius: 16px;
     padding: 48px;
     position: relative;
     overflow: hidden;
-  }
-
-  .bank-details-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      135deg,
-      rgba(165, 180, 252, 0.1) 0%,
-      transparent 50%,
-      rgba(165, 180, 252, 0.05) 100%
-    );
-    pointer-events: none;
   }
 
   .card-header {
@@ -210,7 +166,7 @@ const bankDetails = {
   .bank-icon {
     width: 40px;
     height: 40px;
-    color: rgba(165, 180, 252, 0.9);
+    color: var(--amber);
   }
 
   .card-title {
@@ -260,6 +216,8 @@ const bankDetails = {
 
   .copy-text {
     flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
     font-size: 1.05rem;
     letter-spacing: -0.02rem;
     font-weight: 500;
@@ -321,7 +279,7 @@ const bankDetails = {
     justify-content: center;
     gap: 8px;
     padding: 14px 24px;
-    border-radius: 12px;
+    border-radius: 32px;
     border: 1px solid rgba(255, 255, 255, 0.2);
     background: rgba(255, 255, 255, 0.05);
     color: #fff;
@@ -356,11 +314,6 @@ const bankDetails = {
 
   /* Mobile Responsive */
   @media (max-width: 768px) {
-    .llp-hero {
-      padding: 100px 0 40px;
-      min-height: auto;
-    }
-
     .bank-details-card {
       padding: 28px 20px;
     }
@@ -404,10 +357,6 @@ const bankDetails = {
   }
 
   @media (max-width: 480px) {
-    .hero-title {
-      font-size: 1.75rem;
-    }
-
     .copy-text {
       font-size: 0.875rem;
     }

@@ -11,6 +11,12 @@
   --white: #ffffff;
   --black: #000000;
 
+  --amber: #ffb47d;
+  --ice: #9ccaff;
+  --circuit-gradient: linear-gradient(105deg, #fff0db 0%, #ffc293 50%, #ff975b);
+  --circuit-line: url('../assets/synapse.svg');
+  --circuit-panel: linear-gradient(125deg, #ffb47d09, transparent 45%, #9ccaff06), #080808;
+
   /* Aurora palette */
   --blue-500: #3b82f6;
   --indigo-300: #a5b4fc;
@@ -22,12 +28,8 @@
   --text-primary: #ffffff;
   --text-secondary: #e5e5e5;
   --text-muted: #a1a1aa;
-  /* Was #71717a (zinc-500). On black that is 4.35:1, and the hero subline is
-     20px body copy, which WCAG AA wants at 4.5:1 — the one contrast failure on
-     the site. Two steps lighter clears it at 4.80:1 with a little margin.
-     Revert to #71717a here if the difference reads wrong. */
-  --text-dim: #787881;
-  --text-faint: #7f7f7f;
+  --text-dim: #99979f;
+  --text-faint: #93919a;
 
   /* Surfaces & borders */
   --surface-overlay-soft: rgba(255, 255, 255, 0.05);

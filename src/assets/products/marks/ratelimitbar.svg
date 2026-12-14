@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="rlb-tile" x1="0" y1="0" x2="0" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8F31E6"/>
+      <stop offset="1" stop-color="#690BB0"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="7" fill="url(#rlb-tile)"/>
+  <rect x="7" y="6.5" width="7.5" height="19" rx="2.5" fill="#FFFFFF"/>
+  <rect x="17.5" y="6.5" width="7.5" height="19" rx="2.5" stroke="#FFFFFF" stroke-width="1.8"/>
+  <rect x="18.4" y="16.5" width="5.7" height="8.1" rx="1.4" fill="#D9BCFF"/>
+</svg>

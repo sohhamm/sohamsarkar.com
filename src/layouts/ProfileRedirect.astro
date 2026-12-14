@@ -1,0 +1,160 @@
+---
+import '../styles/global.css'
+import '../styles/variables.css'
+import '../styles/typography.css'
+
+interface Props {
+  name: string
+  url: string
+  app?: string
+  delay?: number
+}
+
+const {name, url, app, delay = 2500} = Astro.props
+const title = `Redirecting to ${name} | Soham Sarkar`
+const description = `Visit Soham Sarkar's ${name} profile`
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta http-equiv="refresh" content={`${delay === 1500 ? 2 : 4}; url=${url}`} />
+    <link rel="canonical" href={url} />
+    <link
+      rel="preload"
+      href="/fonts/VictorMono-Italic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/VictorMono-Medium.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preconnect" href={new URL(url).origin} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />
+    <meta property="og:image" content={new URL('/opengraph.png', Astro.site).href} />
+  </head>
+  <body>
+    <main class="circuit-sky" style={{'--delay': `${delay}ms`}}>
+      <div class="mark" aria-hidden="true">
+        <slot />
+      </div>
+      <span class="eyebrow">Soham Sarkar</span>
+      <h1>
+        Opening <em class="circuit-text">{name}.</em>
+      </h1>
+      <div class="progress" aria-hidden="true"></div>
+      <a href={url} data-app={app} data-delay={delay}>
+        Open profile now ↗
+      </a>
+    </main>
+    <script>
+      const link = document.querySelector<HTMLAnchorElement>('a[data-delay]')!
+      const app = link.dataset.app
+      const mobile = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+        navigator.userAgent,
+      )
+      const openWeb = () => window.location.replace(link.href)
+      let timer = window.setTimeout(openProfile, Number(link.dataset.delay))
+
+      function openProfile() {
+        clearTimeout(timer)
+        const audio = new Audio('/sounds/bloop.mp3')
+        audio.volume = 0.1
+        audio.play().catch(() => {})
+        if (mobile && app) {
+          timer = window.setTimeout(openWeb, 1000)
+          window.location.href = app
+        } else {
+          openWeb()
+        }
+      }
+
+      window.addEventListener('pagehide', () => clearTimeout(timer))
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        openProfile()
+      })
+    </script>
+  </body>
+</html>
+
+<style>
+  main {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 24px;
+    min-height: 100svh;
+    padding: 24px;
+    text-align: center;
+  }
+  .mark {
+    width: min(100%, 640px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--circuit-line) center / 100% auto no-repeat;
+    margin-bottom: 12px;
+  }
+  .mark :global(svg) {
+    width: 86px;
+    height: 86px;
+    padding: 21px;
+    border-radius: 50%;
+    border: 1px solid #ffb47d57;
+    box-shadow: 0 0 60px #fb7c322b;
+    background: #110e0b;
+  }
+  h1 {
+    font-size: clamp(1.875rem, 7vw, 3.6rem);
+    line-height: 1.12;
+    font-weight: 400;
+    letter-spacing: -0.06em;
+  }
+  .progress {
+    width: min(100%, 300px);
+    background-color: var(--border-soft);
+    height: 2px;
+  }
+  .progress::before {
+    content: '';
+    display: block;
+    height: 100%;
+    background: var(--circuit-gradient);
+    transform-origin: left;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .progress::before {
+      animation: travel var(--delay) linear;
+    }
+    @keyframes travel {
+      from {
+        transform: scaleX(0);
+      }
+    }
+  }
+  a {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    padding: 10px;
+  }
+  a:hover,
+  a:focus-visible {
+    color: var(--amber);
+  }
+</style>

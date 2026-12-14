@@ -1,87 +1,191 @@
 ---
 import ProductCard from './ProductCard.astro'
-import SpacetimeGrid from '../effects/SpacetimeGrid.astro'
 import {products} from '../../data/products'
 ---
 
-<section class="products-section" id="products">
-  {/* Behind everything — reads the rows below to find its masses. */}
-  <SpacetimeGrid />
-
-  <div class="section-header reveal">
-    <span class="section-label">Building</span>
-    <h2 class="section-title">Products</h2>
-    <p class="section-lede">
-      Built, shipped, and still maintained. Each one started as a problem I hit often enough to go
-      fix myself.
-    </p>
-  </div>
-
-  <div class="products-list">
-    {products.map((product, index) => (
-      <ProductCard product={product} index={index} />
-    ))}
-  </div>
+<section id="products" aria-labelledby="products-heading">
+  <product-gallery>
+    <header>
+      <h2 id="products-heading">
+        Products<sup aria-hidden="true">{String(products.length).padStart(2, '0')}</sup>
+      </h2>
+      <div class="views" role="group" aria-label="Product layout" hidden>
+        <button
+          type="button"
+          data-mode="gallery"
+          aria-label="Gallery view"
+          title="Gallery view"
+          aria-pressed="true"
+        >
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="currentColor">
+            <rect width="7" height="7" rx="1.5" />
+            <rect x="11" width="7" height="7" rx="1.5" />
+            <rect y="11" width="7" height="7" rx="1.5" />
+            <rect x="11" y="11" width="7" height="7" rx="1.5" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          data-mode="list"
+          aria-label="List view"
+          title="List view"
+          aria-pressed="false"
+        >
+          <svg
+            width="20"
+            height="18"
+            viewBox="0 0 20 18"
+            aria-hidden="true"
+            stroke="currentColor"
+            stroke-width="1.7"
+          >
+            <path d="M1 2h18M1 9h18M1 16h18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <ol role="list">
+      {products.map((product, index) => (
+        <ProductCard product={product} index={index} />
+      ))}
+    </ol>
+  </product-gallery>
 </section>
 
+<script>
+  class ProductGallery extends HTMLElement {
+    private dispose?: () => void
+    private observer = new IntersectionObserver(
+      entries => {
+        if (!entries.some(e => e.isIntersecting)) return
+        this.observer.disconnect()
+        import('../effects/product-gallery')
+          .then(({mountGallery}) => {
+            if (this.isConnected && !this.dispose) this.dispose = mountGallery(this)
+          })
+          .catch(() => this.removeAttribute('data-view'))
+      },
+      {rootMargin: '64px'},
+    )
+
+    connectedCallback() {
+      this.dataset.view = 'gallery'
+      this.observer.observe(this)
+    }
+    disconnectedCallback() {
+      this.observer.disconnect()
+      this.dispose?.()
+      this.dispose = undefined
+    }
+  }
+
+  customElements.define('product-gallery', ProductGallery)
+</script>
+
 <style>
-  .products-section {
-    /* Positioning context for the lattice, which is absolutely placed. */
+  section {
     position: relative;
-    padding: 24px 0 40px;
-    /* Offset the fixed nav when linked to via /#products. */
-    scroll-margin-top: 120px;
+    padding: 124px 0 100px;
   }
-
-  /* Both above the lattice. */
-  .section-header,
-  .products-list {
+  product-gallery {
+    display: block;
     position: relative;
-    z-index: 1;
   }
-
-  .section-header {
+  header::after {
+    content: '';
+    order: 1;
+    flex: 1;
+    height: 100px;
+    margin-inline: 3vw;
+    background: var(--circuit-line) no-repeat center / 100% auto;
+    opacity: 0.76;
+  }
+  .views {
+    order: 2;
+  }
+  header {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-    max-width: 640px;
-    margin-bottom: 44px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 42px;
   }
-
-  /* Matches the Digital Backyard heading. */
-  .section-header .section-title {
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    font-style: italic;
+  h2 {
+    font-size: clamp(2.5rem, 5vw, 4.3rem);
+    line-height: 1.25;
+    letter-spacing: -0.075em;
     font-weight: 400;
-    line-height: 1;
-    letter-spacing: -0.08em;
   }
-
-  .section-lede {
-    color: var(--text-dim);
-    font-size: 1.125rem;
-    line-height: 1.6;
-    margin: 4px 0 0 0;
+  sup {
+    font-size: 0.27em;
+    letter-spacing: 0;
+    vertical-align: top;
+    display: inline-block;
+    padding: 0.56em 0 0 0.68em;
+    color: #ffad75;
   }
-
-  /* No gap: each row carries its own vertical padding and hairline rule, so
-     the rules stay evenly spaced between rows rather than floating. */
-  .products-list {
+  .views:not([hidden]) {
     display: flex;
-    flex-direction: column;
+    border: 1px solid #ffffff2c;
+    border-radius: 32px;
+    padding: 4px;
+    background: #060606e8;
   }
-
+  button {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 44px;
+    background: none;
+    color: var(--text-muted);
+    border: 1px solid transparent;
+    border-radius: 24px;
+    cursor: pointer;
+  }
+  button:hover {
+    color: white;
+  }
+  button[aria-pressed='true'] {
+    background: #ffffff12;
+    border-color: #ffffff26;
+    color: #fff;
+  }
+  ol {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-view='gallery'] ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(48px, 5vw, 78px) clamp(22px, 3.4vw, 54px);
+  }
   @media (max-width: 768px) {
-    .products-section {
-      scroll-margin-top: 84px;
+    section {
+      padding: 88px 0 56px;
     }
-
-    .section-header {
-      margin-bottom: 32px;
+    header::after {
+      height: 48px;
+      background-size: max(100%, 320px) auto;
+      mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
     }
-
-    .section-lede {
-      font-size: 1rem;
+    header {
+      margin-bottom: 26px;
+    }
+    button {
+      width: 44px;
+    }
+  }
+  @media (max-width: 380px) {
+    header::after {
+      display: none;
+    }
+    h2 {
+      font-size: 2.1rem;
+    }
+  }
+  @media (max-width: 720px) {
+    [data-view='gallery'] ol {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" fill="none">
+  <defs>
+    <linearGradient id="heat">
+      <stop stop-color="#ff9759" stop-opacity="0"/>
+      <stop offset=".23" stop-color="#ff9759"/>
+      <stop offset=".47" stop-color="#fff2ce"/>
+      <stop offset=".62" stop-color="#b8e6ff"/>
+      <stop offset=".8" stop-color="#7fbbff"/>
+      <stop offset="1" stop-color="#769bff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="flare">
+      <stop stop-color="#fff"/>
+      <stop offset=".16" stop-color="#ffc483" stop-opacity=".75"/>
+      <stop offset=".54" stop-color="#ff842b" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#ff7d00" stop-opacity="0"/>
+    </radialGradient>
+    <path id="stream" d="M0 110C114 110 132 147 198 97S267 -1 310 110S381 179 434 129S514 102 640 110"/>
+    <path id="arc" d="M0 110C87 109 120 169 190 119S264 -59 310 110S405 145 445 110S569 101 640 110"/>
+    <path id="node" d="M0 -10Q1 -1 10 0Q1 1 0 10Q-1 1 -10 0Q-1 -1 0 -10" fill="#ffefda"/>
+    <g id="coil" stroke="url(#heat)">
+      <use href="#arc" opacity=".5"/>
+      <use href="#stream" opacity=".72"/>
+      <use href="#arc" transform="translate(0 18) scale(1 .84)" opacity=".35"/>
+      <use href="#arc" transform="translate(0 54) scale(1 .51)" opacity=".45"/>
+      <use href="#stream" transform="translate(0 44) scale(1 .6)" opacity=".48"/>
+      <use href="#stream" transform="translate(0 67) scale(1 .39)" opacity=".6"/>
+      <use href="#stream" transform="translate(0 85) scale(1 .23)" opacity=".36"/>
+      <use href="#stream" transform="translate(0 -25) scale(1 1.23)" stroke-dasharray="1 4" stroke-width="2.4"/>
+      <use href="#arc" transform="translate(0 32) scale(1 .71)" stroke-dasharray="1 4" stroke-width="3"/>
+      <use href="#arc" transform="translate(0 -16) scale(1 1.14)" stroke-dasharray="1 6" stroke-width="2"/>
+      <path d="M0 110H355L405 60H458L486 88H542L564 110H640" stroke-dasharray="3 4" opacity=".6"/>
+      <path d="M0 110H370L413 67H455L490 102H640" opacity=".45"/>
+      <path d="M0 110H337L405 42H462L518 98H640" opacity=".4"/>
+    </g>
+  </defs>
+  <use href="#coil"/>
+  <use href="#coil" transform="translate(0 220) scale(1 -1)"/>
+  <g fill="url(#flare)">
+    <circle cx="310" cy="110" r="55"/>
+    <ellipse cx="310" cy="110" rx="142" ry="4"/>
+    <circle cx="193" cy="101" r="15"/>
+    <circle cx="266" cy="34" r="14"/>
+  </g>
+  <use href="#node" transform="translate(310 110) scale(1.65)"/>
+  <use href="#node" x="193" y="101"/>
+  <use href="#node" x="266" y="34"/>
+  <use href="#node" x="455" y="153"/>
+  <g stroke="#b8e6ff" fill="#132235">
+    <circle cx="413" cy="67" r="3.5"/>
+    <circle cx="462" cy="42" r="2"/>
+    <circle cx="518" cy="122" r="2.5"/>
+    <path d="M396 148h10m-5 -5v10M452 80h12m-6 -6v12"/>
+  </g>
+  <g fill="#ffc793" font-size="11" font-family="monospace" opacity=".78">
+    <text x="200" y="61">+ /</text>
+    <text x="289" y="169">0</text>
+    <text x="242" y="198">*</text>
+    <text x="348" y="27" fill="#bcdaff">1</text>
+    <text x="432" y="190" fill="#bcdaff">+ x</text>
+    <text x="496" y="64" fill="#bcdaff">#</text>
+  </g>
+</svg>

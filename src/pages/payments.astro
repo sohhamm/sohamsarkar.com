@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../components/PageHeader.astro'
 import Layout from '../layouts/layout.astro'
 import {Icon} from 'astro-icon/components'
 import credQR from '../assets/payments/cred-upi.jpeg'
@@ -43,14 +44,14 @@ const paymentMethods = [
 ---
 
 <Layout content={content}>
-  <main class="payments-page">
-    <header class="page-header">
-      <span class="page-label">Payments</span>
-      <h1 class="page-title">Pay Soham</h1>
-      <p class="page-description">
-        Two ways to send money — scan a UPI QR code, or transfer straight to the bank account.
-      </p>
-    </header>
+  <div class="payments-page">
+    <PageHeader
+      label="Payments"
+      accent="Soham"
+      description="Scan a UPI code or use my bank details to make a transfer."
+    >
+      Pay
+    </PageHeader>
 
     <div class="method-switch" role="tablist" aria-label="Payment method">
       {paymentMethods.map((method, i) => (
@@ -135,7 +136,7 @@ const paymentMethods = [
 
       <p class="panel-note">Double-check the account number and IFSC before you send anything.</p>
     </section>
-  </main>
+  </div>
 </Layout>
 
 <style>
@@ -144,37 +145,6 @@ const paymentMethods = [
     margin: 0 auto;
     padding: 0 0 80px;
     color: var(--text-primary);
-  }
-
-  /* ---------- Header ---------- */
-  .page-header {
-    padding: 40px 0;
-  }
-
-  .page-label {
-    display: inline-block;
-    color: var(--text-faint);
-    font-size: 0.75rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    margin-bottom: 16px;
-  }
-
-  .page-title {
-    font-size: clamp(2.25rem, 6vw, 3.5rem);
-    font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: -0.05em;
-    margin: 0 0 20px 0;
-  }
-
-  .page-description {
-    color: var(--text-dim);
-    font-size: 1.1rem;
-    line-height: 1.6;
-    margin: 0;
-    max-width: 52ch;
   }
 
   /* ---------- Method switch ---------- */
@@ -209,13 +179,13 @@ const paymentMethods = [
   }
 
   .method-tab[aria-selected='true'] {
-    background: var(--surface-overlay-soft);
-    border-color: var(--border-medium);
+    background: #ffb47d0c;
+    border-color: #ffb47d54;
     color: var(--text-primary);
   }
 
   .method-tab:focus-visible {
-    outline: 2px solid var(--indigo-300);
+    outline: 2px solid var(--amber);
     outline-offset: 2px;
   }
 
@@ -228,7 +198,7 @@ const paymentMethods = [
   }
 
   .method-tab[aria-selected='true'] .method-icon {
-    color: var(--indigo-300);
+    color: var(--amber);
   }
 
   .method-text {
@@ -253,8 +223,7 @@ const paymentMethods = [
   /* ---------- Panels ---------- */
   .panel {
     padding: 28px;
-    background: rgba(255, 255, 255, 0.02);
-    backdrop-filter: blur(10px);
+    background: var(--circuit-panel);
     border: 1px solid var(--border-soft);
     border-radius: 20px;
     animation: panel-in 0.25s var(--ease-out-soft);
@@ -388,7 +357,7 @@ const paymentMethods = [
   }
 
   .copy-btn:focus-visible {
-    outline: 2px solid var(--indigo-300);
+    outline: 2px solid var(--amber);
     outline-offset: 2px;
   }
 
@@ -414,10 +383,6 @@ const paymentMethods = [
 
   /* ---------- Responsive ---------- */
   @media (max-width: 640px) {
-    .page-header {
-      padding: 24px 0 32px;
-    }
-
     .method-switch {
       grid-template-columns: 1fr;
       gap: 10px;
