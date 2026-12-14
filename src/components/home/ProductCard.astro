@@ -58,6 +58,7 @@ const number = String(index + 1).padStart(2, '0')
   }
   li {
     min-width: 0;
+    container-type: inline-size;
   }
   a {
     display: block;
@@ -241,7 +242,7 @@ const number = String(index + 1).padStart(2, '0')
     padding: 22px 2px 0;
   }
   :global([data-view='gallery']) h3 {
-    font-size: clamp(1.4rem, 2.3vw, 1.9375rem);
+    font-size: min(6.5cqi, clamp(1.375rem, 2.3vw, 1.9375rem));
   }
   :global([data-view='gallery']) p {
     grid-column: 1/-1;
@@ -250,9 +251,37 @@ const number = String(index + 1).padStart(2, '0')
   :global([data-view='gallery']) .domain {
     display: none;
   }
+  @media (hover: none) {
+    .art {
+      aspect-ratio: 1.58;
+    }
+    canvas {
+      top: 8%;
+      height: 80%;
+    }
+    .stack {
+      opacity: 1;
+      color: #c5c3c4;
+    }
+    .stack::before {
+      background: linear-gradient(transparent, #050505 78%);
+    }
+    a:active svg {
+      color: var(--ink);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    canvas {
+      touch-action: pan-y pinch-zoom;
+      -webkit-touch-callout: none;
+      user-select: none;
+    }
+  }
+
   @media (max-width: 950px) {
     .art {
-      font-size: 0.6875rem;
+      font-size: clamp(0.6875rem, 3.7cqi, 0.75rem);
     }
     .category {
       right: 14px;
@@ -274,6 +303,11 @@ const number = String(index + 1).padStart(2, '0')
     }
     h3 {
       gap: 10px;
+    }
+  }
+  @media (max-width: 350px) {
+    h3 {
+      font-size: 1.125rem;
     }
   }
 </style>

@@ -12,6 +12,8 @@ const forms: Record<Sculpture, number> = {
   iris: 5,
   flight: 6,
   print: 7,
+  badger: 8,
+  hourglass: 9,
 }
 const vertex = `
   attribute vec3 a_pos;
@@ -51,6 +53,14 @@ const vertex = `
       p.z += p.y*u_turn.x;
     } else if (u_form == ${forms.print}) {
       gleam = open * (1.0-smoothstep(0.0,0.18,abs(p.y-2.8*u_turn.y)));
+    } else if (u_form == ${forms.badger}) {
+      float snout = smoothstep(0.25,0.88,p.z);
+      p.xy += snout * vec2(0.32*u_turn.x,0.2*u_turn.y);
+      gleam = open * (1.0-smoothstep(0.0,0.24,abs(p.y+0.68-1.36*open)));
+    } else if (u_form == ${forms.hourglass}) {
+      float a = 0.16 + u_turn.x*0.82 - 0.28*open;
+      p.xy = mat2(cos(a),sin(a),-sin(a),cos(a)) * p.xy;
+      gleam = open * (1.0-smoothstep(0.0,0.32,abs(p.y-0.68+1.36*open)));
     }
     // Turn around the local axes, preserving depth and foreshortening.
     vec2 c = cos(u_turn.xy), s = sin(u_turn.xy);
@@ -84,7 +94,7 @@ const fragment = `
   }
 `
 
-// All eight drawings share one small render target. Snapshot each visible
+// All drawings share one small render target. Snapshot each visible
 // pose once. Only the card under the pointer needs subsequent frames.
 export function mountGallery(host: HTMLElement) {
   const views = host.querySelector<HTMLElement>('.views')!
@@ -116,6 +126,7 @@ export function mountGallery(host: HTMLElement) {
   const controller = new AbortController()
   const options = {signal: controller.signal}
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  const hover = matchMedia('(hover: hover)')
   const cards = Array.from(host.querySelectorAll<HTMLElement>('[data-product]')).map(link => {
     const canvas = link.querySelector('canvas')!
     const tint = parseInt(getComputedStyle(link).getPropertyValue('--ink').trim().slice(1), 16)
@@ -208,7 +219,8 @@ export function mountGallery(host: HTMLElement) {
       card.canvas.width = width
       card.canvas.height = Math.round((width * contentRect.height) / contentRect.width)
       render(card)
-      if (card.link.matches(':focus-visible, :hover')) move(card)
+      if (card.link.matches(':focus-visible') || (hover.matches && card.link.matches(':hover')))
+        move(card)
     }
   })
   const viewport = new IntersectionObserver(
@@ -228,14 +240,47 @@ export function mountGallery(host: HTMLElement) {
   )
   for (const card of cards) {
     viewport.observe(card.link)
+    // Touch browsers capture the pointer on the canvas until up or cancel.
+    // Only claim a horizontal swipe. A normal tap still follows the link.
+    let start: PointerEvent | undefined
+    let swiped = false
     card.link.addEventListener(
-      'pointermove',
+      'pointerdown',
       e => {
-        if (e.pointerType !== 'touch') move(card, e)
+        if (!e.isPrimary) return
+        swiped = false
+        start = e.pointerType === 'touch' && e.target === card.canvas ? e : undefined
       },
       options,
     )
-    card.link.addEventListener('pointerleave', () => leave(card), options)
+    card.link.addEventListener(
+      'pointermove',
+      e => {
+        if (e.pointerType === 'touch') {
+          if (motion.matches || start?.pointerId !== e.pointerId) return
+          const dx = Math.abs(e.clientX - start.clientX)
+          if (!swiped && (dx < 8 || dx < Math.abs(e.clientY - start.clientY))) return
+          swiped = true
+        }
+        move(card, e)
+      },
+      options,
+    )
+    card.link.addEventListener(
+      'pointerleave',
+      () => {
+        start = undefined
+        leave(card)
+      },
+      options,
+    )
+    card.link.addEventListener(
+      'click',
+      e => {
+        if (swiped && e.detail) e.preventDefault()
+      },
+      options,
+    )
     card.link.addEventListener(
       'focus',
       () => {

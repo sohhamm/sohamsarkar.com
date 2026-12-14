@@ -10,7 +10,8 @@ const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Soham Sarkar',
-  description: 'Software Engineer | Builder | Tech | Product',
+  jobTitle: 'AI Product Engineer',
+  description: 'Full-stack generalist working across product design, engineering and applied AI.',
   url: 'https://sohamsarkar.com',
   sameAs: [
     'https://github.com/sohhamm',
@@ -34,6 +35,8 @@ const person = {
     'Full-Stack Development',
     'Web Development',
     'Software Engineering',
+    'Product Design',
+    'AI Integration',
   ],
 }
 
@@ -59,12 +62,9 @@ const productList = {
 const structuredData = [person, productList]
 
 const content = {
-  title: 'Soham Sarkar - Builder | Tech | Product | Software Engineer',
-  // Kept under 160 characters: Google truncates the meta description around
-  // there, and the previous 178-character version lost its closing clause in the
-  // SERP.
+  title: 'Soham Sarkar | AI Product Engineer',
   description:
-    'Software engineer who cares about well-crafted products and solving problems that matter. Full-stack developer working in React, TypeScript, Go, and Node.',
+    'AI product engineer and full-stack generalist in Bangalore. I design and ship web and mobile apps, from habit tracking to AI search analytics.',
   ogImage: '/opengraph.png',
   structuredData,
 }
@@ -75,12 +75,15 @@ const content = {
     <div class="hero-text">
       <span class="eyebrow">Soham Sarkar</span>
       <h1 id="intro">
-        <span>Software engineer.</span>
+        <span>AI Product Engineer.</span>
         <span>
           I <em class="circuit-text">build things.</em>
         </span>
       </h1>
-      <p>I care about well-crafted products and solving problems that matter.</p>
+      <p>
+        I’m a full-stack generalist. I’ve shipped {products.length} products for web, mobile, and
+        desktop.
+      </p>
       <div class="hero-actions">
         <Button href="mailto:sohamsarkar.work@gmail.com?subject=Hey%20Soham">
           Let's build something <Icon name="arrow-right" />
@@ -136,7 +139,7 @@ const content = {
   }
 
   h1 {
-    font-size: clamp(2rem, 4.65vw, 4.75rem);
+    font-size: clamp(2rem, 4.2vw, 4.35rem);
     line-height: 1.08;
     font-weight: 400;
     letter-spacing: -0.058em;
@@ -147,8 +150,9 @@ const content = {
   }
 
   p {
-    max-width: 41ch;
-    color: #aaa8af;
+    max-width: 44ch;
+    color: #bcbac0;
+    text-wrap: balance;
     font-size: clamp(1rem, 1.33vw, 1.25rem);
     line-height: 1.65;
   }
@@ -205,7 +209,7 @@ const content = {
     }
 
     p {
-      max-width: min(41ch, 42vw);
+      max-width: min(44ch, 42vw);
     }
   }
 
@@ -215,33 +219,36 @@ const content = {
     }
   }
 
-  @media (max-width: 840px), (max-width: 1024px) and (orientation: portrait) {
+  @media (max-width: 559px), (max-width: 1024px) and (orientation: portrait) {
     .hero-section {
-      --gutter: max(20px, 50vw - 280px);
-      padding-bottom: 14px;
+      --gutter: max(18px, 50vw - 315px);
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
     }
 
     .hero-text {
       width: 100%;
-      padding: clamp(32px, 5svh, 64px) 0 0;
+      align-items: center;
+      text-align: center;
+      padding: clamp(22px, 15svh - 73px, 78px) 0 0;
       margin: 0;
-      gap: 18px;
+      gap: clamp(14px, 4svh - 12px, 26px);
     }
 
     h1 {
-      font-size: min(9.6vw, 3.875rem);
+      font-size: min(8.85vw, 3.94rem);
+      line-height: 1.15;
     }
+
     p {
-      max-width: 42ch;
-    }
-    .hero-actions {
-      margin-top: 2px;
+      line-height: 1.55;
+      max-width: 39ch;
+      font-size: clamp(0.9375rem, 4vw, 1.125rem);
     }
 
     .hero-actions :global(.button) {
       padding-inline: 22px;
       font-size: 0.9375rem;
-      gap: 6px;
+      gap: 8px;
     }
 
     .explore {
@@ -249,24 +256,49 @@ const content = {
     }
   }
 
-  @media (max-width: 375px) {
+  @media (max-width: 559px) and (max-height: 720px) {
     .hero-text {
-      gap: 14px;
+      gap: 12px;
+      padding-top: 20px;
+    }
+    .hero-actions {
+      margin-top: 2px;
+    }
+    .hero-actions :global(.button) {
+      padding-block: 14px;
+    }
+    .hero-section {
+      padding-bottom: 10px;
     }
   }
-  @media (max-height: 510px) and (min-width: 841px) {
+
+  @media (min-width: 560px) and (max-height: 510px),
+    (min-width: 560px) and (max-width: 840px) and (orientation: landscape) {
     .hero-section {
-      padding-bottom: 8px;
+      --gutter: 4vw;
+      padding-block: 64px 8px;
     }
     .hero-text {
-      padding-block: 4px 14px;
-      gap: 12px;
+      width: 46vw;
+      padding-block: 4px 8px;
+      gap: clamp(8px, 3svh, 16px);
     }
     h1 {
-      font-size: 2.4rem;
+      font-size: min(4.55vw, 9svh);
     }
     p {
-      font-size: 0.9375rem;
+      font-size: clamp(0.875rem, 1.75vw, 1rem);
+      line-height: 1.45;
+      max-width: min(100%, 42ch);
+    }
+    .hero-actions {
+      margin-top: 0;
+    }
+    .hero-actions :global(.button) {
+      padding-block: 13px;
+    }
+    .explore {
+      display: none;
     }
   }
 </style>

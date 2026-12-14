@@ -4,7 +4,16 @@
 const {sin, cos, PI, exp, abs, sqrt} = Math
 const TAU = 2 * PI
 export type Sculpture =
-  'bloom' | 'layers' | 'helix' | 'split' | 'pulse' | 'iris' | 'flight' | 'print'
+  | 'bloom'
+  | 'layers'
+  | 'helix'
+  | 'split'
+  | 'pulse'
+  | 'iris'
+  | 'flight'
+  | 'print'
+  | 'badger'
+  | 'hourglass'
 
 // Reuse CPU storage across cards. The WebGL upload copies the view before
 // the next drawing starts, so none of the intermediate arrays need caching.
@@ -284,6 +293,107 @@ export function sculpture(name: Sculpture) {
           ink(-0.65 - t, -0.38 - 0.35 * t + h * (0.1 + t), h, 0.35 * (1 - t))
         }
       }
+    },
+
+    badger() {
+      // Pairs of tapered fibres sweep from the muzzle to the ears. Leave a
+      // dark stripe through each eye and bring the bridge of the nose forward.
+      for (const side of [-1, 1]) {
+        for (let j = 0; j < 82; j++) {
+          const v = j / 81
+          const fur = 0.07 + random() ** 2 * 0.32
+          for (let i = 0; i <= 160; i++) {
+            const t = i / 160
+            const brow = sin(PI * t)
+            const y = -0.62 + 1.41 * t
+            const z = 0.85 - 0.92 * t + 0.16 * brow
+            const bridge = (0.09 + t * t * 0.29) * (1 - t ** 11)
+            const temple = 0.17 + 0.5 * t + 0.05 * brow
+            const cheek = temple + (0.12 + 0.23 * brow) * (1 - t ** 7)
+            const x = v < 0.4 ? (v / 0.4) * bridge : temple + ((v - 0.4) / 0.6) * (cheek - temple)
+            const rim = j === 32 || j === 33 || j === 81
+            ink(side * x, y - x * x * 0.46, z - x * 0.86, rim ? 1.1 : fur, rim ? 0.46 : 0.1)
+          }
+        }
+        for (let j = 0; j < 22; j++) {
+          const v = j / 21
+          for (let i = 0; i < 130; i++) {
+            const t = i / 130
+            const x = t * 0.68
+            const y = 0.79 - 0.215 * t * t - 0.19 * v * sin(PI * t)
+            ink(side * x, y, -0.08 - 0.52 * t, j === 0 ? 1.18 : 0.14 * (1 - v))
+          }
+        }
+        for (let j = 0; j < 18; j++) {
+          const r = 0.21 - 0.004 * j
+          for (let i = 0; i <= 140; i++) {
+            const a = -0.66 + (i / 140) * 3.6
+            ink(side * (0.65 + r * cos(a)), 0.57 + r * sin(a), -0.3, j < 2 ? 1.3 : 0.36)
+          }
+        }
+        for (let i = 0; i < 90; i++) {
+          const t = i / 90
+          const eye = 0.064 * sin(PI * t)
+          ink(side * (0.235 + t * 0.25), 0.025 + 0.1 * t + eye, 0.36, 1, 0.75)
+          ink(side * (0.235 + t * 0.25), 0.025 + 0.1 * t - eye, 0.36, 0.67, 0.3)
+          for (let j = 0; j < 5; j++)
+            ink(
+              side * (0.21 + t * 0.94),
+              -0.53 - 0.04 * j + (0.44 - j * 0.13) * t ** 0.7,
+              0.76 - t,
+              0.8 - t * 0.72,
+            )
+        }
+        dot(side * 0.35, 0.073, 0.39, 3, 0.08, 0.95)
+        dot(side * 0.35, 0.073, 0.39, 1.35, 0.23, 0.1)
+      }
+      for (let i = 0; i < 1150; i++) {
+        const a = random() * TAU
+        const r = random() ** 0.17
+        ink(
+          0.16 * r * cos(a) * (1 + 0.33 * sin(a)),
+          -0.69 + 0.1 * r * sin(a),
+          0.9,
+          0.14 + r ** 12 * 0.6,
+        )
+      }
+    },
+
+    hourglass() {
+      // Two blown-glass bells, fine metal rims and grains funnelled through
+      // a narrow neck. Tilt the glass in the shader as the viewer drags.
+      for (const side of [-1, 1]) {
+        for (let j = 0; j < 68; j++) {
+          const a = (j * TAU) / 68
+          for (let i = 0; i <= 135; i++) {
+            const t = i / 135
+            const r = 0.047 + 0.53 * (0.5 - 0.5 * cos(PI * t))
+            const z = r * sin(a)
+            ink(r * cos(a), side * 0.74 * t - z * 0.2, z, 0.12 + 0.6 * cos(a) ** 12, 0.08)
+          }
+        }
+        for (const r of [0.54, 0.59, 0.68, 0.72]) {
+          for (let i = 0; i < 480; i++) {
+            const a = (i * TAU) / 480
+            const z = r * sin(a)
+            ink(r * cos(a), side * (r + 0.15) - 0.2 * z, z, r === 0.68 ? 1.25 : 0.52, 0.43)
+          }
+        }
+        for (let i = 0; i < 3300; i++) {
+          const t = random()
+          const a = random() * TAU
+          const r = sqrt(random()) * (side > 0 ? 0.38 * t ** 1.45 : 0.51 * t)
+          const z = r * sin(a)
+          ink(
+            r * cos(a),
+            side * (0.42 * t + (side < 0 ? 0.28 : 0.02)) - 0.2 * z,
+            z,
+            0.14 + random() ** 5,
+            0.26,
+          )
+        }
+      }
+      for (let i = 0; i < 100; i++) dot(noise() * 0.046, -0.35 * random(), 0, 1.15, 0.016, 0.58)
     },
 
     print() {

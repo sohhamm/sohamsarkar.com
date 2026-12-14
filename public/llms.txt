@@ -1,6 +1,6 @@
 # Soham Sarkar
 
-> Soham Sarkar (sohamsarkar.com) is a software engineer in Bangalore, India, working across tech, product and design. He is a founding engineer turned technical lead who builds and runs his own products.
+> Soham Sarkar (sohamsarkar.com) is an AI product engineer and full-stack generalist in Bangalore, India. He is a founding engineer turned technical lead who builds and runs his own products.
 
 Canonical site: https://sohamsarkar.com
 
@@ -22,6 +22,8 @@ Career: founding engineer then technical lead at ZenAdmin (2022 to present), fro
 - [SaaS Club](https://saasclub.app/) audits product recommendations and sources in AI search results.
 - [Deploy Checklist](https://deploychecklist.dev/) scans live sites for launch blockers and includes a manual checklist and CI tools.
 - [CTC in Hand](https://ctcinhand.in/) calculates take-home pay in India and compares tax regimes.
+- [BadgerDR](https://badgerdr.com/) tracks Ahrefs Domain Rating and provides a live badge for your site.
+- [Temporary Chat Enforcer](https://github.com/sohhamm/temporary-chat-enforcer) turns on temporary chat by default in five AI chat apps and warns when it is off.
 
 ## Pages
 

@@ -87,7 +87,9 @@ export function mountHeroField(host: HTMLElement) {
     if (!width || !height) return
     const stacked = width === host.clientWidth
     center = width * (stacked ? 0.5 : 0.61)
-    radius = Math.min(width * (stacked ? 0.285 : 0.226), height * 0.265)
+    radius = stacked
+      ? Math.min(width * 0.313, height * 0.3)
+      : Math.min(width * 0.226, height * 0.265)
     // Cap the actual pixel count, including on high-DPI and ultrawide displays.
     const scale = Math.min(ratio(), Math.sqrt(1_650_000 / (width * height)))
     resize(canvas, scale, width, height)
@@ -255,7 +257,11 @@ export function mountHeroField(host: HTMLElement) {
       if (drag && drag.id === event.pointerId) {
         const dx = event.clientX - drag.x
         const dy = event.clientY - drag.y
-        if (!drag.moved && Math.hypot(dx, dy) < 6) return
+        if (!drag.moved) {
+          // Let a vertical pan scroll the page without nudging the orbit.
+          if (event.pointerType === 'touch' && Math.abs(dy) > Math.abs(dx)) return
+          if (Math.hypot(dx, dy) < 6) return
+        }
         drag.moved = true
         adjust(drag.roll + (dx * 0.9) / radius, drag.tilt + (dy * 0.24) / radius)
       }

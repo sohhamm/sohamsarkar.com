@@ -44,6 +44,21 @@ import {products} from '../../data/products'
         </button>
       </div>
     </header>
+    <p class="gesture" aria-hidden="true">
+      <svg
+        width="24"
+        height="16"
+        viewBox="0 0 24 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M6 4 2 8l4 4m12-8 4 4-4 4M2 8h20" />
+      </svg>
+      Swipe the artwork to rotate
+    </p>
     <ol role="list">
       {products.map((product, index) => (
         <ProductCard product={product} index={index} />
@@ -159,6 +174,22 @@ import {products} from '../../data/products'
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(48px, 5vw, 78px) clamp(22px, 3.4vw, 54px);
   }
+  .gesture {
+    display: none;
+  }
+  @media (hover: none) and (prefers-reduced-motion: no-preference) {
+    [data-view='gallery'] .gesture {
+      display: flex;
+      align-items: center;
+      margin: -8px 0 20px;
+      gap: 9px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .gesture svg {
+      color: var(--amber);
+    }
+  }
   @media (max-width: 768px) {
     section {
       padding: 88px 0 56px;
@@ -183,7 +214,7 @@ import {products} from '../../data/products'
       font-size: 2.1rem;
     }
   }
-  @media (max-width: 720px) {
+  @media (max-width: 660px) {
     [data-view='gallery'] ol {
       grid-template-columns: minmax(0, 1fr);
     }

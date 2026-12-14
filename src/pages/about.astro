@@ -4,9 +4,9 @@ import TigerPortrait from '../components/effects/TigerPortrait.astro'
 import {products, productUrl} from '../data/products'
 import {Icon} from 'astro-icon/components'
 
-const title = 'About Soham Sarkar | Software Engineer in Bangalore'
+const title = 'About Soham Sarkar | AI Product Engineer in Bangalore'
 const description =
-  'Software engineer in Bangalore, India, working across tech, product and design. I run into a problem, get annoyed, and build something to fix it.'
+  'I’m an AI product engineer and full-stack generalist based in Bangalore. Here’s how I built SaaS Club, Ritua and SuperDivide.'
 
 const stack = {
   Frontend: {
@@ -35,6 +35,7 @@ const stack = {
   },
 }
 
+const club = products.find(product => product.title === 'SaaS Club')!
 const ritua = products.find(product => product.title === 'Ritua')!
 const divide = products.find(product => product.title === 'SuperDivide')!
 ---
@@ -48,8 +49,8 @@ const divide = products.find(product => product.title === 'SuperDivide')!
           Soham <em class="circuit-text">Sarkar.</em>
         </h1>
         <p>
-          I’m a software engineer in Bangalore. Most of my projects start the same way. I run into a
-          problem, get annoyed, and build something to fix it.
+          I’m an AI product engineer in Bangalore. Most of my projects start the same way. I run
+          into a problem, get annoyed, and build something to fix it.
         </p>
         <div class="profiles">
           <a href="https://github.com/sohhamm">
@@ -72,6 +73,15 @@ const divide = products.find(product => product.title === 'SuperDivide')!
           I started coding because I wanted to make things. Since then I’ve done engineering,
           product design and even sales. I like to start with something I’d use myself, ship a small
           version, and see where people get stuck.
+        </p>
+        <p>
+          Which products does an AI assistant recommend when a buyer asks for advice? For{' '}
+          <a href={productUrl(club.link)}>
+            <img src={club.mark.src} width="21" height="21" alt="" />
+            SaaS Club
+          </a>
+          , I send the same questions to several models, then compare the products they mention and
+          the pages they cite.
         </p>
         <p>
           What happens to a habit streak when you take a day off? In{' '}

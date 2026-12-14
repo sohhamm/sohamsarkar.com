@@ -24,7 +24,8 @@ const poster = await getImage({src: original, width: 1600, format: 'webp'})
         <ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-25 12 12)"></ellipse>
         <path d="M5.5 10a7 7 0 0 1 13-.7M5.5 14.7a7 7 0 0 0 13-.7"></path>
       </svg>
-      Drag to orbit
+      <span class="drag">Drag to orbit</span>
+      <span class="swipe">Swipe to orbit</span>
     </span>
     <button type="button" data-reset>
       <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
@@ -113,7 +114,7 @@ const poster = await getImage({src: original, width: 1600, format: 'webp'})
     mask-composite: intersect;
   }
 
-  @media (min-width: 841px) and (max-width: 1100px) {
+  @media (min-width: 560px) and (max-width: 1100px) {
     .sky {
       mask-image:
         linear-gradient(100deg, transparent 23%, #000 40%),
@@ -273,17 +274,30 @@ const poster = await getImage({src: original, width: 1600, format: 'webp'})
     visibility: hidden;
   }
 
-  @media (max-height: 510px) and (min-width: 841px) {
+  .swipe {
+    display: none;
+  }
+  @media (hover: none) {
+    .swipe {
+      display: inline;
+    }
+    .drag {
+      display: none;
+    }
+  }
+
+  @media (min-width: 560px) and (max-height: 510px),
+    (min-width: 560px) and (max-width: 840px) and (orientation: landscape) {
     .controls {
       bottom: 8px;
     }
     .sky {
       top: 52px;
-      bottom: 24px;
+      bottom: 40px;
     }
   }
 
-  @media (max-width: 840px), (max-width: 1024px) and (orientation: portrait) {
+  @media (max-width: 559px), (max-width: 1024px) and (orientation: portrait) {
     hero-field {
       position: relative;
       flex: 1;
@@ -296,7 +310,7 @@ const poster = await getImage({src: original, width: 1600, format: 'webp'})
       position: relative;
       inset: auto;
       flex: 1;
-      min-height: clamp(268px, 77vw, 516px);
+      min-height: min(68vw, 32svh);
       mask-image: linear-gradient(transparent 2%, #000 18%, #000 90%, transparent);
     }
     .sky::before {
@@ -308,7 +322,26 @@ const poster = await getImage({src: original, width: 1600, format: 'webp'})
     }
     .controls {
       position: static;
-      justify-content: center;
+      margin-inline: auto;
+      width: min(100% - 40px, 382px);
+    }
+    .hint,
+    .controls [data-reset] {
+      margin-right: auto;
+    }
+  }
+  @media (max-width: 365px),
+    (min-width: 560px) and (max-width: 700px) and (orientation: landscape) {
+    .controls {
+      gap: 6px;
+      font-size: 0.75rem;
+    }
+    .controls button,
+    .hint {
+      gap: 6px;
+    }
+    [data-ascii] {
+      padding-inline: 12px;
     }
   }
 </style>

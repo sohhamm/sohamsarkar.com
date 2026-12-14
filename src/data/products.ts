@@ -7,6 +7,8 @@ import ratelimitbar from '../assets/products/marks/ratelimitbar.svg'
 import saasclub from '../assets/products/marks/saasclub.svg'
 import deploychecklist from '../assets/products/marks/deploychecklist.svg'
 import ctcinhand from '../assets/products/marks/ctcinhand.svg'
+import badgerdr from '../assets/products/marks/badgerdr.svg'
+import temporaryChat from '../assets/products/marks/temporary-chat-enforcer.png'
 import type {Sculpture} from '../components/effects/sculptures'
 
 export interface Product {
@@ -117,6 +119,30 @@ export const products: Product[] = [
     stack: ['TanStack Start', 'React', 'D1'],
     sculpture: 'print',
     accent: '#78e3b0',
+  },
+  {
+    title: 'BadgerDR',
+    description:
+      'Track your site’s Ahrefs Domain Rating over time. Embed a live badge that updates with your score.',
+    mark: badgerdr,
+    link: 'https://badgerdr.com',
+    category: 'Domain tracking',
+    status: 'Live',
+    stack: ['TanStack Start', 'Workers', 'D1'],
+    sculpture: 'badger',
+    accent: '#ffa868',
+  },
+  {
+    title: 'Temporary Chat Enforcer',
+    description:
+      'Start new chats in temporary mode on ChatGPT, Claude, Gemini, Grok and Perplexity. Get a warning if it’s off.',
+    mark: temporaryChat,
+    link: 'https://github.com/sohhamm/temporary-chat-enforcer',
+    category: 'Browser extension',
+    status: 'Live',
+    stack: ['WXT', 'TypeScript', 'React'],
+    sculpture: 'hourglass',
+    accent: '#67dced',
   },
 ]
 

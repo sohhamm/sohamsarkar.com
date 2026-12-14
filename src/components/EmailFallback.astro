@@ -23,11 +23,8 @@
       </svg>
     </button>
 
-    <h2 id="email-fallback-title">No mail app here</h2>
-    <p class="ef-lede">
-      Your device didn't have an email client to hand off to. Pick whichever of these suits you —
-      they all reach the same inbox.
-    </p>
+    <h2 id="email-fallback-title">Email Soham</h2>
+    <p class="ef-lede">Choose a mail app or copy my address.</p>
 
     <div class="ef-actions">
       <a class="ef-action" data-ef-gmail href="#" target="_blank" rel="noopener noreferrer">
@@ -215,7 +212,7 @@
       const selection = window.getSelection()
       selection?.removeAllRanges()
       selection?.addRange(range)
-      copyButton.textContent = 'Press ⌘C'
+      copyButton.textContent = 'Selected'
     }
   })
 
@@ -239,7 +236,7 @@
     padding: 0;
     border: 1px solid var(--border-medium);
     border-radius: 20px;
-    background: rgba(10, 10, 12, 0.92);
+    background: var(--circuit-panel);
     color: var(--text-primary);
     max-width: min(440px, calc(100vw - 32px));
     width: 100%;
@@ -385,9 +382,43 @@
     outline-offset: 3px;
   }
 
-  @media (max-width: 480px) {
+  @media (max-width: 480px), (max-height: 510px) {
+    .email-fallback {
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+    }
     .ef-body {
       padding: 22px;
+    }
+    .ef-close {
+      top: 8px;
+      right: 8px;
+      width: 44px;
+      height: 44px;
+    }
+    .ef-copy-button {
+      min-height: 44px;
+    }
+  }
+  @media (max-width: 390px) {
+    .ef-copy {
+      flex-direction: column;
+      padding: 12px;
+    }
+    .ef-copy-button {
+      width: 100%;
+    }
+  }
+  @media (max-height: 360px) and (orientation: landscape) {
+    .ef-body {
+      padding-block: 16px;
+    }
+    .ef-lede,
+    .ef-actions {
+      margin-bottom: 10px;
+    }
+    .ef-copy {
+      padding-block: 5px;
     }
   }
 </style>

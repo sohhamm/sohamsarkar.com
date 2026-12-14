@@ -184,4 +184,15 @@ const {title, description, link, image, tags, sourceCode} = Astro.props
     width: 20px;
     height: 20px;
   }
+  @media (pointer: coarse) {
+    .tag,
+    .source-code-link {
+      min-height: 44px;
+    }
+    .source-code-link {
+      min-width: 44px;
+      align-items: center;
+      justify-content: center;
+    }
+  }
 </style>
