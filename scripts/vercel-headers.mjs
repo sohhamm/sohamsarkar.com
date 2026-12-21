@@ -80,6 +80,11 @@ const shadowedRedirects = config.routes.filter(
 
 if (slashRoute !== -1 && shadowedRedirects.length) {
   config.routes = config.routes.filter(r => !shadowedRedirects.includes(r))
+  for (const r of shadowedRedirects) {
+    if (typeof r.src === 'string' && r.src.startsWith('^/') && r.src.endsWith('/$')) {
+      r.src = `${r.src.slice(0, -1)}?$`
+    }
+  }
   config.routes.splice(slashRoute, 0, ...shadowedRedirects)
   changes.push(`${shadowedRedirects.map(r => r.src).join(', ')} ahead of the trailing-slash 308`)
 }
