@@ -14,10 +14,10 @@
     "preview": "astro preview",
     "astro": "astro",
     "fonts": "bun scripts/subset-fonts.mjs",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "lint": "bun lint --no-script --type-aware",
+    "lint:fix": "bun lint --no-script --type-aware --fix",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check",
     "check": "bun run lint && bun run format:check",
     "typecheck": "astro check",
     "seo:indexnow": "bun scripts/seo/indexnow.ts"
@@ -34,7 +34,6 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/three": "^0.187.0",
-    "oxlint": "^1.97.0",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "sharp": "^0.35.6",
