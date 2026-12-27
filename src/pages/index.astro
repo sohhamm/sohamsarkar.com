@@ -59,6 +59,8 @@ const productList = {
   })),
 }
 
+const shipped = products.filter(product => product.status !== 'Coming Soon')
+
 const structuredData = [person, productList]
 
 const content = {
@@ -81,7 +83,7 @@ const content = {
         </span>
       </h1>
       <p>
-        I’m a full-stack generalist. I’ve shipped {products.length} products for web, mobile, and
+        I’m a full-stack generalist. I’ve shipped {shipped.length} products for web, mobile, and
         desktop.
       </p>
       <div class="hero-actions">

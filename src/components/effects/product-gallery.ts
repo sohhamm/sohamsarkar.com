@@ -14,6 +14,9 @@ const forms: Record<Sculpture, number> = {
   print: 7,
   badger: 8,
   hourglass: 9,
+  exchange: 10,
+  house: 11,
+  purse: 12,
 }
 const vertex = `
   attribute vec3 a_pos;
@@ -61,6 +64,14 @@ const vertex = `
       float a = 0.16 + u_turn.x*0.82 - 0.28*open;
       p.xy = mat2(cos(a),sin(a),-sin(a),cos(a)) * p.xy;
       gleam = open * (1.0-smoothstep(0.0,0.32,abs(p.y-0.68+1.36*open)));
+    } else if (u_form == ${forms.exchange}) {
+      float side = clamp(p.z*2.6,-1.0,1.0);
+      p.x += side*open*0.16;
+      p.z += side*open*0.12;
+    } else if (u_form == ${forms.house}) {
+      gleam = open*2.4*a_style.z;
+    } else if (u_form == ${forms.purse}) {
+      p.y += open*0.13*smoothstep(0.2,0.42,p.y);
     }
     // Turn around the local axes, preserving depth and foreshortening.
     vec2 c = cos(u_turn.xy), s = sin(u_turn.xy);

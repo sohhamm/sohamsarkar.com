@@ -26,7 +26,10 @@ const number = String(index + 1).padStart(2, '0')
     <div class="info">
       <h3>
         <img src={product.mark.src} alt="" width="32" height="32" loading="lazy" />
-        {product.title}
+        <span class="name">
+          {product.title}
+          {product.status !== 'Live' && <span class="status">{product.status}</span>}
+        </span>
       </h3>
       <p>{product.description}</p>
       <span class="domain">{productDomain(product.link)}</span>
@@ -172,6 +175,19 @@ const number = String(index + 1).padStart(2, '0')
     width: 1.15em;
     height: 1.15em;
     border-radius: 24%;
+  }
+  .name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 14px;
+  }
+  .status {
+    color: var(--ink);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    white-space: nowrap;
   }
   p {
     color: #a9a8ae;

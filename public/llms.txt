@@ -23,7 +23,10 @@ Career: founding engineer then technical lead at ZenAdmin (2022 to present), fro
 - [Deploy Checklist](https://deploychecklist.dev/) scans live sites for launch blockers and includes a manual checklist and CI tools.
 - [CTC in Hand](https://ctcinhand.in/) calculates take-home pay in India and compares tax regimes.
 - [BadgerDR](https://badgerdr.com/) tracks Ahrefs Domain Rating and provides a live badge for your site.
+- [ReviewSwap](https://reviewswap.app/) (beta) lets founders try a task in each other's products and share private feedback.
 - [Temporary Chat Enforcer](https://github.com/sohhamm/temporary-chat-enforcer) turns on temporary chat by default in five AI chat apps and warns when it is off.
+- [Thirty Lights](https://thirtylights.com/) (coming soon) is an app for quitting a habit or cutting down, with a light for every clear day.
+- [Spend the Rest](https://spendtherest.com/) (coming soon) is a budget app that shows what you can spend until payday.
 
 ## Pages
 

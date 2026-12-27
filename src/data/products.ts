@@ -8,6 +8,9 @@ import saasclub from '../assets/products/marks/saasclub.svg'
 import deploychecklist from '../assets/products/marks/deploychecklist.svg'
 import ctcinhand from '../assets/products/marks/ctcinhand.svg'
 import badgerdr from '../assets/products/marks/badgerdr.svg'
+import reviewswap from '../assets/products/marks/reviewswap.svg'
+import thirtylights from '../assets/products/marks/thirtylights.svg'
+import spendtherest from '../assets/products/marks/spendtherest.svg'
 import temporaryChat from '../assets/products/marks/temporary-chat-enforcer.png'
 import type {Sculpture} from '../components/effects/sculptures'
 
@@ -133,6 +136,18 @@ export const products: Product[] = [
     accent: '#ffa868',
   },
   {
+    title: 'ReviewSwap',
+    description:
+      'Ask another founder to try one task in your product. Get private notes on where they got stuck.',
+    mark: reviewswap,
+    link: 'https://reviewswap.app',
+    category: 'Product feedback',
+    status: 'Beta',
+    stack: ['TanStack Start', 'Workers', 'D1'],
+    sculpture: 'exchange',
+    accent: '#c9a2ff',
+  },
+  {
     title: 'Temporary Chat Enforcer',
     description:
       'Start new chats in temporary mode on ChatGPT, Claude, Gemini, Grok and Perplexity. Get a warning if it’s off.',
@@ -143,6 +158,30 @@ export const products: Product[] = [
     stack: ['WXT', 'TypeScript', 'React'],
     sculpture: 'hourglass',
     accent: '#67dced',
+  },
+  {
+    title: 'Thirty Lights',
+    description:
+      'Quit a habit or cut down. Every clear day turns on a light in your house, and a slip never turns one off.',
+    mark: thirtylights,
+    link: 'https://thirtylights.com',
+    category: 'Quitting habits',
+    status: 'Coming Soon',
+    stack: ['React Native', 'Expo', 'SQLite'],
+    sculpture: 'house',
+    accent: '#cdf556',
+  },
+  {
+    title: 'Spend the Rest',
+    description:
+      'A budget app with one number: what you can spend until payday. Bills and savings come out first.',
+    mark: spendtherest,
+    link: 'https://spendtherest.com',
+    category: 'Payday budget',
+    status: 'Coming Soon',
+    stack: ['React Native', 'Expo', 'SQLite'],
+    sculpture: 'purse',
+    accent: '#ffcf5c',
   },
 ]
 

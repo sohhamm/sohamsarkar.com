@@ -14,6 +14,9 @@ export type Sculpture =
   | 'print'
   | 'badger'
   | 'hourglass'
+  | 'exchange'
+  | 'house'
+  | 'purse'
 
 // Reuse CPU storage across cards. The WebGL upload copies the view before
 // the next drawing starts, so none of the intermediate arrays need caching.
@@ -422,6 +425,268 @@ export function sculpture(name: Sculpture) {
           }
         }
       }
+    },
+
+    exchange() {
+      const corner = 0.17
+      const halfWidth = 0.66
+      const halfHeight = 0.36
+      for (const side of [-1, 1]) {
+        const plot = (x: number, y: number, z: number, light: number, hot = 0) => {
+          const u = -side * 0.42 + x
+          const v = side * 0.4 + y
+          ink(u * 0.97 + z * 0.22, v - u * 0.07 - z * 0.12, side * 0.34 + z - u * 0.16, light, hot)
+        }
+        const outline: [number, number][] = []
+        const line = (ax: number, ay: number, bx: number, by: number) => {
+          const steps = Math.ceil(Math.hypot(bx - ax, by - ay) * 170)
+          for (let i = 0; i < steps; i++)
+            outline.push([ax + ((bx - ax) * i) / steps, ay + ((by - ay) * i) / steps])
+        }
+        const arc = (cx: number, cy: number, from: number) => {
+          for (let i = 0; i < 44; i++) {
+            const a = from + ((i / 44) * PI) / 2
+            outline.push([cx + corner * cos(a), cy + corner * sin(a)])
+          }
+        }
+        const w = halfWidth - corner
+        const h = halfHeight - corner
+        arc(w, h, 0)
+        line(w, halfHeight, -w, halfHeight)
+        arc(-w, h, PI / 2)
+        line(-halfWidth, h, -halfWidth, -h)
+        arc(-w, -h, PI)
+        line(-w, -halfHeight, -w + 0.05, -halfHeight)
+        line(-w + 0.05, -halfHeight, -w - 0.06, -halfHeight - 0.24)
+        line(-w - 0.06, -halfHeight - 0.24, -w + 0.33, -halfHeight)
+        line(-w + 0.33, -halfHeight, w, -halfHeight)
+        arc(w, -h, -PI / 2)
+        line(halfWidth, -h, halfWidth, h)
+        for (let layer = 0; layer < 11; layer++) {
+          const rim = layer === 0 || layer === 10
+          for (const [x, y] of outline)
+            plot(
+              -side * x,
+              side * y,
+              -layer * 0.021,
+              rim ? 1.05 - layer * 0.05 : 0.2,
+              rim ? 0.42 : 0,
+            )
+        }
+        for (let j = -16; j <= 16; j++) {
+          const y = (j / 17) * halfHeight
+          const inset = Math.max(0, abs(y) - h)
+          const reach = w + sqrt(corner * corner - inset * inset)
+          for (let i = -120; i <= 120; i++) plot((i / 120) * reach, y, 0, 0.12)
+        }
+        for (let row = 0; row < 3; row++) {
+          const y = 0.17 - row * 0.17
+          let x = -0.49
+          const end = [0.46, 0.38, 0.08][row]
+          while (x < end) {
+            const word = Math.min(end - x, 0.07 + random() * 0.17)
+            for (let i = 0; i < word * 230; i++)
+              for (let k = 0; k < 4; k++) plot(x + i / 230, y + k * 0.011, 0.02, 0.62, 0.5)
+            x += word + 0.045
+          }
+        }
+        for (let j = 0; j < 9; j++) {
+          const spread = 1 + j * 0.028
+          for (let i = 0; i <= 210; i++) {
+            const t = i / 210
+            const a = -0.12 + t * 1.12
+            ink(
+              side * 1.34 * spread * cos(a),
+              side * 0.86 * spread * sin(a),
+              side * (0.34 - t * 0.68),
+              (0.62 / (1 + j * 0.5)) * sin(PI * t) ** 0.6,
+              0.2,
+            )
+          }
+        }
+      }
+    },
+
+    house() {
+      const turn = 0.52
+      const plot = (x: number, y: number, z: number, light: number, hot = 0) => {
+        const u = x * cos(turn) - z * sin(turn)
+        const w = x * sin(turn) + z * cos(turn)
+        ink(u - 0.06, y - w * 0.13, w, light, hot)
+      }
+      const width = 0.64
+      const depth = 0.62
+      const floor = -0.8
+      const eaves = 0.44
+      const peak = 0.94
+      const columns = 5
+      const rows = 6
+      const pane = [0.078, 0.066]
+      const windows: {x: number; y: number; lit: boolean}[] = []
+      for (let row = 0; row < rows; row++)
+        for (let column = 0; column < columns; column++)
+          windows.push({
+            x: (column - 2) * 0.235,
+            y: floor + 0.15 + row * 0.2,
+            lit: row * columns + column < 23,
+          })
+      const clear = (x: number, y: number) =>
+        windows.every(item => abs(x - item.x) > pane[0] || abs(y - item.y) > pane[1])
+      for (let j = 0; j <= 58; j++) {
+        const y = floor + ((peak - floor) * j) / 58
+        const reach = y < eaves ? width : (width * (peak - y)) / (peak - eaves)
+        const steps = Math.ceil(reach * 260)
+        for (let i = -steps; i <= steps; i++) {
+          const x = (i / Math.max(1, steps)) * reach
+          if (clear(x, y)) plot(x, y, depth, 0.17)
+        }
+        if (y <= eaves)
+          for (let i = 0; i <= 130; i++) plot(width, y, depth - (i / 130) * 2 * depth, 0.12)
+      }
+      const edge = (a: number[], b: number[], light: number) => {
+        for (let i = 0; i <= 260; i++) {
+          const t = i / 260
+          for (let k = 0; k < 2; k++)
+            plot(
+              a[0] + (b[0] - a[0]) * t,
+              a[1] + (b[1] - a[1]) * t + k * 0.01,
+              a[2] + (b[2] - a[2]) * t,
+              light,
+              0.35,
+            )
+        }
+      }
+      for (const side of [-1, 1]) {
+        edge([side * width, floor, depth], [side * width, eaves, depth], 0.9)
+        edge([side * (width + 0.09), eaves - 0.07, depth], [0, peak, depth], 1.2)
+      }
+      edge([-width, floor, depth], [width, floor, depth], 0.9)
+      edge([width, floor, depth], [width, floor, -depth], 0.6)
+      edge([width, floor, -depth], [width, eaves, -depth], 0.55)
+      edge([width + 0.09, eaves - 0.07, depth], [width + 0.09, eaves - 0.07, -depth], 0.8)
+      edge([0, peak, depth], [0, peak, -depth], 1)
+      edge([width + 0.09, eaves - 0.07, -depth], [0, peak, -depth], 0.6)
+      for (let j = 1; j < 26; j++) {
+        const t = j / 26
+        for (let i = 0; i <= 150; i++)
+          plot(
+            (width + 0.09) * t,
+            peak + (eaves - 0.07 - peak) * t,
+            depth - (i / 150) * 2 * depth,
+            0.24,
+          )
+      }
+      for (const {x, y, lit} of windows) {
+        for (let i = -20; i <= 20; i++) {
+          const t = i / 20
+          for (const side of [-1, 1]) {
+            plot(x + t * pane[0], y + side * pane[1], depth, lit ? 0.9 : 0.34, lit ? 0.6 : 0)
+            plot(x + side * pane[0], y + t * pane[1], depth, lit ? 0.9 : 0.34, lit ? 0.6 : 0)
+          }
+        }
+        if (!lit) continue
+        for (let i = 0; i < 330; i++)
+          plot(x + noise() * 2 * pane[0], y + noise() * 2 * pane[1], depth, 0.62, 0.6)
+        const u = x * cos(turn) - depth * sin(turn) - 0.06
+        const w = x * sin(turn) + depth * cos(turn)
+        dot(u, y - w * 0.13, w, 0.34, 0.32, 0.25)
+      }
+      for (let j = 0; j < 15; j++) {
+        const z = depth + 0.34 - j * 0.12
+        for (let i = -170; i <= 170; i++) {
+          const x = i / 105
+          if (abs(x) < width && abs(z) < depth) continue
+          plot(x, floor, z, 0.3 * Math.max(0, 1 - (x / 1.62) ** 2))
+        }
+      }
+    },
+
+    purse() {
+      const mouth = 0.03
+      const plot = (x: number, y: number, z: number, light: number, hot = 0) =>
+        ink(x, y - z * 0.3, z, light, hot)
+      const neck = 0.8
+      for (let j = 0; j < 104; j++) {
+        const a = (j * TAU) / 104
+        const front = sin(a) > -0.15
+        for (let i = 0; i <= 150; i++) {
+          const t = i / 150
+          const pleat = 1 + 0.035 * sin(a * 13) * (1 - t)
+          const bend = neck + (PI - neck) * t
+          const r = 0.98 * sin(bend) * pleat
+          plot(
+            r * cos(a),
+            mouth - 0.5 * (cos(neck) - cos(bend)),
+            r * 0.55 * sin(a),
+            (front ? 0.16 + 0.44 * abs(cos(a)) ** 6 : 0.05) * (0.75 + 0.35 * sin(a * 13)),
+            0.05,
+          )
+        }
+      }
+      for (let k = 0; k < 9; k++) {
+        const b = (k / 9) * TAU
+        for (let i = 0; i < 560; i++) {
+          const a = (i * TAU) / 560
+          const r = 0.73 + 0.034 * cos(b)
+          plot(
+            r * cos(a),
+            mouth + 0.02 + 0.034 * sin(b),
+            r * 0.55 * sin(a),
+            sin(a) > 0 ? 0.72 : 0.42,
+            0.5,
+          )
+        }
+      }
+      for (const side of [-1, 1])
+        for (let i = 0; i < 420; i++) {
+          const a = random() * TAU
+          const h = 2 * random() - 1
+          const r = sqrt(1 - h * h) * 0.062
+          plot(side * 0.062 + r * cos(a), mouth + 0.1 + h * 0.062, 0.42 + r * sin(a), 0.7, 0.6)
+        }
+      const coin = (
+        cx: number,
+        cy: number,
+        cz: number,
+        size: number,
+        yaw: number,
+        roll: number,
+        cut: number,
+      ) => {
+        const face = (x: number, y: number, z: number, light: number, hot: number) => {
+          const u = x * cos(yaw) + z * sin(yaw)
+          const px = cx + size * (u * cos(roll) - y * sin(roll))
+          const py = cy + size * (u * sin(roll) + y * cos(roll))
+          if (py > cut) ink(px, py, cz + size * (z * cos(yaw) - x * sin(yaw)), light, hot)
+        }
+        const steps = Math.ceil(size * 1150)
+        for (let i = 0; i < steps; i++) {
+          const a = (i * TAU) / steps
+          for (let k = 0; k < 6; k++) face(cos(a), sin(a), -k * 0.024, k === 0 ? 1.1 : 0.36, 0.5)
+          face(0.94 * cos(a), 0.94 * sin(a), 0, 0.5, 0.3)
+          face(0.76 * cos(a), 0.76 * sin(a), 0, 0.85, 0.4)
+        }
+        for (let j = -22; j <= 22; j++) {
+          const y = (j / 23) * 0.76
+          const reach = sqrt(0.5776 - y * y)
+          const count = Math.ceil(reach * size * 230)
+          for (let i = -count; i <= count; i++) face((i / count) * reach, y, 0, 0.13, 0.1)
+        }
+        for (let i = 0; i <= steps / 2; i++) {
+          const t = (i / steps) * 2
+          for (let k = 0; k < 5; k++) {
+            const r = 0.185 + k * 0.014
+            const a = 0.35 + t * (1.5 * PI - 0.35)
+            face(r * 1.15 * cos(a), 0.2 + r * sin(a), 0, 0.85, 0.7)
+            face(-r * 1.15 * cos(a), -0.2 - r * sin(a), 0, 0.85, 0.7)
+            if (t < 0.2)
+              for (const side of [-1, 1]) face((k - 2) * 0.014, side * (0.4 + t), 0, 0.85, 0.7)
+          }
+        }
+      }
+      coin(0, 0.36, 0, 0.43, 0.16, -0.12, 0.02)
+      coin(-0.79, 0.62, 0.1, 0.17, 0.85, 0.4, -1)
+      coin(0.83, 0.5, -0.1, 0.145, -0.95, -0.35, -1)
     },
   }
   drawings[name]()
