@@ -51,6 +51,15 @@ const {title, description, ...rest} = content
     <EmailFallback transition:persist />
 
     <script>
+      if (import.meta.env.PROD && matchMedia('(pointer: fine)').matches) {
+        void import('../components/effects/console-hole').then(({printBlackHole}) => {
+          if ('requestIdleCallback' in window) requestIdleCallback(printBlackHole)
+          else setTimeout(printBlackHole, 200)
+        })
+      }
+    </script>
+
+    <script>
       // Reveals `.reveal` elements on scroll by adding `.is-revealed`.
       // Deliberately class-only — see the note in styles/global.css.
       const REVEAL_FAILSAFE_MS = 2500
